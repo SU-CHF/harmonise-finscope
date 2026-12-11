@@ -5,6 +5,7 @@
 *.csv
 !mappings/*.csv
 !docs/public_data/finscope_harmonised.csv
+!docs/public_data/finscope_harmonised_long.csv
 
 # Never commit microdata or raw survey files
 *.parquet

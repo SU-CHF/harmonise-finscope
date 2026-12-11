@@ -2,82 +2,90 @@
 layout: default
 title: Notes
 nav_order: 3
-description: "Notes on harmonisation across waves. "
+description: "Notes on harmonisation across waves."
 ---
 
 # Harmonisation notes
 
-Living document capturing contextual checks, questionnaire quirks, and modelling decisions made while harmonising FinScope survey waves. Extend these notes as new indicators or years are incorporated.
+Living document capturing contextual checks, questionnaire quirks, and modelling decisions made while harmonising FinScope Consumer South Africa survey waves (`2006–2019` and `2021`). See also the [Data Dictionary](data_dictionary) for the full indicator inventory and structural-break table, and [Feasibility & Limits](feasibility_notes) for outcomes that cannot be harmonised into continuous series.
 
 ## General Notes
 
-- FinScope questionnaire wording and field names change across waves, so every harmonised indicator maps the correct “have now” codes year by year.
-- Weighted outputs use the provider-specific weight variable for the wave. Some files (e.g. 2005) lack weights and are excluded from weighted series.
-- Survey providers shift across waves: Research Surveys (2006) altered layouts substantially, Ask Afrika (2011) renamed the weight column to `WEIGHT`, and TNS (2012) introduced another round of wording tweaks when the contract moved again.
-- Rows with simultaneous nulls across key indicator fields (notably in 2015 for `I1_09`, `H1_12`, `Q5002_`) are dropped before calculating shares.
-- Where proxies stand in for missing direct measures, the reasoning is captured in `mappings/harmonised_questions.csv` for future review.
+- **Canonical crosswalk:** Variable names, response scales, and skip patterns shift across waves, so every indicator rule is declared year by year in `mappings/harmonised_questions.csv` and reused across both `harmonise-finscope` (Python) and `template-project-FinScope` (R).
+- **Weights:** Weighted outputs use the wave-specific benchmarked adult person weight (`person_weight_var` in `mappings/year_weights.csv`). The 2005 wave lacks benchmark weights and is excluded from the harmonised weighted series. Household weights (`household_weight_var`) are retained in the private OneDrive Parquet from `2014` onward.
+- **Survey providers:** Provider changes introduce known instrument breaks—Research Surveys (`2006`), Ask Afrika (`2011`, weight renamed `WEIGHT`), and TNS (`2012`). Known breaks are tagged in `break_flag` in both the crosswalk and `docs/public_data/finscope_harmonised_long.csv`.
+- **2015 empty rows:** `FS_2015.dta` contains `6,713` raw rows of which the first `1,713` rows (rows `1–1713`) are completely empty across every variable (`0` non-NA cells). `scripts/harmonise.py` drops all completely empty rows before computing microdata and summary statistics—leaving exactly `5,000` valid respondents—while preserving the original 1-based `wave_row_id` (`1714–6713`) for lossless joins back to `FS_2015.dta`.
+- **Unified missing-value policy:** All mapped indicators use `missing_policy=exclude`, excluding true item non-response from denominators. Where a follow-up item is structurally skipped for screened-out respondents (`mashonisa_borrowing` in `2015` and `2021`), the crosswalk specifies `screen_field` and `screen_zero_codes` so screened-out respondents are coded `0` while genuine non-response / "Don't know" remains `NA`. Exact response counts (`n_valid`, `n_total`, `n_missing`) are published in `docs/public_data/finscope_harmonised_long.csv`.
 
 ## Measures
 
-### Funeral Insurance
-- Treat coverage as “any product in the section currently held”, consolidating multiple funeral product types within each wave.
-- 2008 adds “don’t know what the product is” response options; treat them as non-ownership.
-- 2009 precedes the product table with a direct question on funeral coverage and payer before reverting to the grid in later waves.
-- 2010 funeral ownership uses a four-point response scale where code `4` indicates “have now”.
-- 2015 drops rows with simultaneous nulls across `I1_09`, `H1_12`, or `Q5002_` prior to calculating shares.
-- 2019 favours `i1_10` (funeral product type) over `C7_3` because it aligns with the product block and yields higher coverage. The `i1_` variables share the response scale `1=never had`, `2=used to have`, `3=have in own name`, `4=covered by someone else`, `99=don’t know`.
+### Funeral Insurance (`funeral_insurance`)
+- Treated as any funeral policy currently held in the respondent's own name (excluding burial societies), consolidating multiple funeral product channels within each wave.
+- `2008` adds *"don't know what the product is"* response options; these are treated as non-ownership across the product grid.
+- `2009` precedes the product table with a direct question on funeral coverage and payer before reverting to the grid in later waves.
+- `2010` uses a four-point response scale where code `4` indicates *"Have now"*.
+- `2011` (`break_flag = scale_break`): Ask Afrika shifts to explicit *"Have it in my name"* (`2`) vs *"Covered by somebody else"*.
+- `2019` and `2021` use the `i1_`/`I1_` grid (`3 = Have it in my name`, `4 = Covered by somebody else` excluded).
 
-### Burial Society Membership
-- 2007 places the burial society option at the top of the funeral block and omits the usual “not AVBOB” qualifier.
-- 2016 cross-checks `I1_09` against screener `Q.A8`, useful for validation and consistency checks.
-- 2019 presents both `C7_3` (personal capacity) and `i1_10` (funeral product type); we treat active membership via `i1_10` to stay coupled to the funeral products grid while capturing higher coverage.
+### Burial Society Membership (`burial_society`)
+- `2007` (`break_flag = wording_break`): Places burial society at the top of the funeral block and omits the usual *"not AVBOB"* qualifier (`18.5% → 29.0%`).
+- `2011` (`break_flag = scale_break`) and `2012` (`break_flag = provider_break`): Reflect the Ask Afrika scale change and TNS redesign (`12.1% → 24.4%`).
+- `2019` presents both `C7_3` (social-group membership) and `i1_10` (funeral product grid); `i1_10 = 3` (*Have it in my name*) is used to stay aligned with the funeral block.
+- `2021` (`break_flag = routing_break`): The 2021 CAPI script adds an autofill rule setting `I1_10 = 3` (*Have it in my name*) whenever a respondent belongs to a burial society in `C7_3`. All `1,052` respondents with `C7_3 = 1` are coded `I1_10 = 3` (whereas in 2019, many `C7_3 = 1` respondents answered `4 = Covered by somebody else` or `1 = Never had`). This raises own-name membership from `18.3%` to `28.9%` while *"Covered by somebody else"* drops from `18.2%` to `4.6%` (total coverage remains ~34–36%).
 
-### Life Insurance
-- 2005 removes employer, trade union, and church variants to remain comparable with later waves (≈1 percentage point impact).
-- 2006 stores life and funeral insurance in a single block whose naming diverges from subsequent questionnaires.
-- 2007 dedicates an entire section to life products, re-labelled “insurance” in later questionnaires.
-- 2009 repeats the introductory question on life coverage alongside funeral coverage before the grid.
-- 2010 relies on `Q151_M`, which records whether the respondent holds the policy but omits any “covered by someone else” probe, so cross-wave comparability needs inspection.
+### Life Insurance (`life_insurance`)
+- `2006` stores life and funeral insurance in a single product block; `2007` dedicates a separate section to life products.
+- `2010` relies on `Q151_M`, which omits the *"covered by somebody else"* option.
+- `2011` (`break_flag = scale_break`): Introduces explicit own-name vs covered-by-someone-else response options.
+- `2019` has `28` raw `NA` values in `H3a_13`, which are excluded under `missing_policy=exclude` (`n_valid = 4,941 / 4,969`). `2021` retains the 2019 own-name definition (`H3a_13 = 3`).
 
-### Bank Account In Own Name
-- Before 2012 there is no single ownership screener; combine “have now” responses across `QP1`/`QB1`/`B1`/`Q25`.
-- 2010 introduces a five-point scale (`4=have now`), while other waves use three- or four-point versions (`3=have now`). Later questionnaires revert to a single binary question.
+### Bank Account In Own Name (`bank_account_own_name`)
+- `2006–2011`: No single ownership screener; combines *"Have now"* across bank product items (`QP1`/`QB1`/`B1`/`Q25`). `2010` uses a five-point scale (`4 = Have now`).
+- `2012+` (`break_flag = instrument_break`): Switches to a single direct binary question (`Q174_`/`F1 = 1`), producing a visible level jump (`47.3% → 63.0%`).
 
-### Home Has Electricity
-- Direct utility questions appear from 2012 onwards.
-- Earlier retained proxies include LSM electricity ownership (2006), “items in household – electricity” (2008–2009), and primary cooking fuel being electricity (2011). These proxies may undercount households with grid access but alternative cooking sources.
-- The electric stove ownership proxy (2007) and primary cooking fuel proxy (2010) are excluded from extraction and published outputs.
+### Home Has Electricity (`electricity_access`)
+- Direct household electricity questions appear from `2012` onward (`Q106_`, `A5`, `M10A`/`M10a`; `break_flag = instrument_break` in `2012`).
+- Earlier retained observations use LSM / household-item electricity indicators (`2006`, `2008–2009`).
+- `2007` (electric stove ownership `Q204_M`), `2010` (primary cooking fuel `Q333_`), and `2011` (primary cooking fuel `Q89_`) are marked `not_available` because cooking fuel and appliance ownership do not measure electricity access.
 
-### Housing Ownership
-- “Household reports owning its dwelling” and “Owner without a mortgage or bond” are excluded from extraction and published outputs for all years.
+### Housing Tenure (`housing_tenure_*`, `housing_owner_*`)
+- Published on the strictly comparable subset of waves (`2012–2014` and `2016–2021`) using the identical six-code household tenure question (`Q103_`, `A2a`, `M11`):
+  1. `housing_owner_mortgage` (*Adults living in a mortgaged home*, code `1`)
+  2. `housing_owner_outright` (*Adults living in an outright-owned home*, code `2`)
+  3. `housing_tenure_renter` (*Adults living in a rented home*, code `3`)
+  4. `housing_tenure_rent_free` (*Adults living in a rent-free home*, code `4`)
+  5. `housing_tenure_other` (*Adults living in other tenure*, code `5` in `2012–2018`, `96` in `2019`, `996` in `2021`)
+  - Plus `housing_tenure_owner` (*Adults living in an owned home*, codes `1|2`, strictly equal to `housing_owner_mortgage + housing_owner_outright`).
+- **"Don't know" handling:** DK codes (`6` in `2012–2014, 2016, 2018`; `21` in `2017`; `99` in `2019`; `999` in `2021`) are excluded via `missing_codes` so the five mutually exclusive substantive categories sum to `100.0%` in every mapped wave (`n_valid` is reported in `finscope_harmonised_long.csv`).
+- **Excluded waves:** `2006–2009` lack mortgage/outright/rent-free categories; `2010–2011` reword ownership as *"Bought..."* and split out RDP, government-subsidised, tribal-land, and inherited housing; and `2015` (`A2`) adds separate RDP (`7`, `10.5%`) and extended-RDP (`8`, `1.7%`) categories that pull ~12 percentage points out of outright ownership relative to adjacent waves. All of `2006–2011` and `2015` are therefore marked `not_available`.
+- **Weighting & labelling:** Public series use `person_weight` and are labelled as shares of **adults** living in each dwelling tenure type (see `household_weight` in the OneDrive Parquet for `2014–2021` household-level estimates).
+- **2019 → 2021 shift:** `M11` wording is identical between `2019` and `2021`, yet rent-free occupancy falls from `26.8%` to `14.9%` while outright ownership rises from `52.3%` to `61.1%` and `Other` rises from `0.5%` to `3.1%`; interpret the two-year pandemic gap with caution.
 
-### Stokvel Membership
-- Historic questionnaires classify stokvels as investment products (`Q67BT`, `Q162_F`, `Q193_G`, `Q202_I`, `Q65_15`) before moving them to the social group module in 2012.
-- 2011 codes `1=Don’t have`, `2=Have now`, `3=DK`, `4=NA`; treat only `2` as active membership.
+### Stokvel Membership (`stokvel_membership`)
+- `2006–2011` classify stokvels in the investment/savings product grid (`Q67BT`, `Q162_F`, `Q193_G`, `Q202_I`, `Q65_15`).
+- `2012+` (`break_flag = instrument_break`) move stokvels into the social-group membership module (`Q114_D`, `A7_2`/`A7_4`, `C7_2`).
 
-### Credit Card
-- Ownership uses the staged product grids; in 2010 the scale expands to include “never had and need / don’t need”, but only the “have now” category (`3` or `4` depending on wave) flags ownership.
+### Credit Card (`credit_card`)
+- Ownership uses the staged bank product grids; in `2010` code `4` indicates *"Have now"* while other waves use code `3`.
 
-### Home Loan
-- Purchase and renovation home-loan questions split in 2006–2007; aggregate both when creating the indicator.
-- Response handling mirrors the credit card approach, taking the “have now” category on the grid scale.
+### Home Loan (`home_loan`)
+- `2006–2007` split purchase and renovation home-loan questions; both are combined with `any`.
+- `2008–2010` (`break_flag = wording_restriction`): Question wording is restricted to home loans *"from one of the big banks"*.
 
-### Borrowed From Mashonisa / Loan Shark
-- 2006–2010 product grids report `Never borrowed / Borrowed before / Borrowing now`; only “Borrowing now” counts as positive.
-- 2011 switches to yes/no items, later evolving into G-series 12-month borrowing questions with varying yes/no codes (see `mappings/harmonised_questions.csv` for the exact mapping).
+### Borrowed From Mashonisa / Loan Shark (`mashonisa_borrowing`)
+- `2006–2010` product grids ask about current borrowing (*"Borrowing now"* = `3`); `2011` uses binary yes/no (`Q36_4 = 1`).
+- `2012+` (`break_flag = instrument_break`) switch to past-12-months borrowing (`Q192_D`, `G3_04`/`G3_4`/`G3_6 = 1`).
+- **Structural skip handling:** In `2015` (`G3_04`) and `2021` (`G3_6`), respondents screened out by the borrowing-status screener have `NA` in `G3`. Audits against the raw data confirm `100%` exact alignment with the screener:
+  - `2015`: all `4,369` `G3_04` NAs correspond to `G1_5 = 1` (*None of these*) → coded `0` via `screen_field=G1_5, screen_zero_codes=1` (`n_valid = 5,000 / 5,000`).
+  - `2021` (`break_flag = routing_break`): `2,139` of `2,451` `G3_6` NAs correspond to `G2_6 = 1` (*None of these*) → coded `0` via `screen_field=G2_6, screen_zero_codes=1`, while the remaining `312` correspond to `G2_7 = 1` (*Don't know*) and remain `NA` (`n_valid = 5,352 / 5,664`). Additionally, the `2021` `G1`/`G2` debt autofill routed `3,213` respondents into `G3` (vs `631` in `2015`), contributing alongside potential COVID-era borrowing shifts to the `1.9% → 8.1%` jump.
 
-### Retirement Annuity / Provident / Pension
-- Combine the three product types via an `any` rule to capture full retirement coverage.
-- 2006–2010 use a four-point scale (`never/used to/have now/don’t know`), 2011 records `1=Don’t have`, `2=Have now`, `3=Don’t have` (duplicated label), and 2012+ simplify to `1=Do not have`, `2=Have now`. Watch the 2011 labelling when inspecting raw data.
+### Retirement Annuity / Provident / Pension (`retirement_product`)
+- Combines the three product types via `any` across `2006–2014` and `2016–2021` (`2015` marked `not_available`).
+- `2006–2010` use code `3 = Have now`; `2011+` use code `2 = Have now`.
 
-### Food Insecurity (“Often Went Without Food”)
-- Afrobarometer waves (2006–2010) supply explicit frequency options; flag only `1=Often`.
-- Ask Afrika (2011) replaces the scale with a binary “went without enough food” item. This observation is excluded from extraction and published outputs because it does not measure frequency.
-- Afrobarometer wording returns from 2016 alongside the familiar frequency scale and `20=Don’t know`.
-- The comparable frequency item is absent in 2019 and 2021; leave those observations missing.
+### Food Insecurity (“Often Went Without Food”, `food_insecurity_often`)
+- Afrobarometer frequency scale (`1 = Often`) in `2006–2010`, `2012–2014`, and `2016–2018`.
+- `2011` (`Q112_1`) replaces the frequency scale with a binary yes/no item and is marked `not_available`. The comparable frequency item is also absent in `2015`, `2019`, and `2021` (`not_available`).
 
-## Further Work
-
-- Add observations for other measures as they are harmonised.
-- Note any reweights or revisions when official FinScope datasets update.
-- Capture cross-checks (e.g. codebook references) in `mappings/harmonised_questions.csv` to document mapping decisions.
+### Current Formal Vehicle Finance (`vehicle_finance_current`)
+- Current formal bank or dealer vehicle loan/finance (`code 3 = Have now / Borrowing now`) across all 15 waves (`2006–2019` and `2021`).

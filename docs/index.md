@@ -91,3 +91,12 @@ This dataset provides consistent time series assembled from the FinScope Consume
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
 <script src="{{ '/assets/js/harmonised-chart.js' | relative_url }}"></script>
+
+---
+
+## Data source & terms of use
+
+All series on this site are constructed from the **FinScope Consumer South Africa** surveys conducted by **FinMark Trust**.
+
+- **Attribution:** Any publication, presentation, or reuse of these series or derived datasets must acknowledge **FinMark Trust** and **FinScope** as the source of the data.
+

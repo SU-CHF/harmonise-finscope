@@ -24,8 +24,10 @@ class Harmonise2021Tests(unittest.TestCase):
         self.assertEqual(food_row["status"].tolist(), ["not_available"])
 
         # Distinct person and household weights expose a mistaken weight choice.
-        # The final respondent has no answers; legacy and exclude policies must
-        # retain their different denominators. Unknown codes also stay negative.
+        # Row 6 has NA across all indicators (excluded uniformly under missing_policy=exclude).
+        # Row 5 has M11=999 (DK), excluded from all housing tenure indicators via missing_codes.
+        # Row 3 has G3_6=NA with G2_6=1 (structurally skipped non-borrower -> 0);
+        # Row 6 has G3_6=NA with G2_6=2 (true missing / DK -> NA).
         frame = pd.DataFrame(
             {
                 "QID": [1, 2, 3, 4, 5, 6],
@@ -50,29 +52,35 @@ class Harmonise2021Tests(unittest.TestCase):
                 "I1_9": [1, 1, 4, 5, 3, None],
                 "I1_10": [3, 1, 4, 5, 1, None],
                 "H3a_13": [3, 1, 4, 99, 2, None],
+                "G2_6": [2, 2, 1, 2, 2, 2],
                 "G3_6": [1, 0, None, 0, 0, None],
                 "J1_1": [2, 1, 1, 3, 2, None],
                 "J1_2": [1, 2, 1, 3, 2, None],
                 "J1_3": [1, 1, 1, 3, 2, None],
                 "C7_2": [0, 1, 0, 0, 0, None],
-                "M11": [1, 2, 3, 4, 999, None],
+                "M11": [1, 2, 3, 4, 999, 996],
             }
         )
+        # Rows 1..5 have weights 1+2+3+4+5 = 15 (n=5).
+        # Housing tenure: rows 1,2,3,4,6 valid (row 5 is DK=999), weights 1+2+3+4+6 = 16 (n=5).
         expected = {
-            "bank_account_own_name": (6 / 21, 2 / 6),
-            "burial_society": (1 / 21, 1 / 6),
-            "credit_card": (1 / 21, 1 / 6),
-            "electricity_access": (9 / 21, 3 / 6),
-            "funeral_insurance": (7 / 21, 2 / 6),
-            "home_loan": (2 / 21, 1 / 6),
-            "life_insurance": (1 / 21, 1 / 6),
-            "mashonisa_borrowing": (1 / 21, 1 / 6),
-            "retirement_product": (8 / 21, 3 / 6),
-            "stokvel_membership": (2 / 21, 1 / 6),
-            "housing_owner_mortgage": (1 / 15, 1 / 5),
-            "housing_tenure_rent_free": (4 / 15, 1 / 5),
-            "housing_tenure_renter": (3 / 15, 1 / 5),
-            "vehicle_finance_current": (3 / 15, 1 / 5),
+            "bank_account_own_name": (6 / 15, 2 / 5, 5),
+            "burial_society": (1 / 15, 1 / 5, 5),
+            "credit_card": (1 / 15, 1 / 5, 5),
+            "electricity_access": (9 / 15, 3 / 5, 5),
+            "funeral_insurance": (7 / 15, 2 / 5, 5),
+            "home_loan": (2 / 15, 1 / 5, 5),
+            "life_insurance": (1 / 15, 1 / 5, 5),
+            "mashonisa_borrowing": (1 / 15, 1 / 5, 5),
+            "retirement_product": (8 / 15, 3 / 5, 5),
+            "stokvel_membership": (2 / 15, 1 / 5, 5),
+            "housing_tenure_owner": (3 / 16, 2 / 5, 5),
+            "housing_owner_mortgage": (1 / 16, 1 / 5, 5),
+            "housing_owner_outright": (2 / 16, 1 / 5, 5),
+            "housing_tenure_renter": (3 / 16, 1 / 5, 5),
+            "housing_tenure_rent_free": (4 / 16, 1 / 5, 5),
+            "housing_tenure_other": (6 / 16, 1 / 5, 5),
+            "vehicle_finance_current": (3 / 15, 1 / 5, 5),
         }
 
         with tempfile.TemporaryDirectory() as directory:
@@ -103,12 +111,17 @@ class Harmonise2021Tests(unittest.TestCase):
         self.assertEqual(len(long), 2 * len(expected))
         self.assertEqual(len(micro), 6)
         self.assertEqual(micro["household_weight"].tolist(), [6.0, 5.0, 4.0, 3.0, 2.0, 1.0])
-        self.assertEqual(micro["urban_rural"].tolist(), ["Urban", "Rural", "Rural", "Urban", "Rural", "Rural"])
-        for indicator, (weighted, unweighted) in expected.items():
+        self.assertEqual(
+            micro["urban_rural"].tolist(),
+            ["Urban", "Rural", "Rural", "Urban", "Rural", "Rural"],
+        )
+        for indicator, (weighted, unweighted, n_valid) in expected.items():
             with self.subTest(indicator=indicator):
                 self.assertAlmostEqual(wide.loc[2021, indicator], weighted)
                 self.assertAlmostEqual(long.loc[(indicator, "weighted"), "value"], weighted)
                 self.assertAlmostEqual(long.loc[(indicator, "unweighted"), "value"], unweighted)
+                self.assertEqual(int(long.loc[(indicator, "weighted"), "n_valid"]), n_valid)
+                self.assertEqual(int(long.loc[(indicator, "weighted"), "n_total"]), 6)
 
 
 if __name__ == "__main__":

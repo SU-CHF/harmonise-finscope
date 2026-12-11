@@ -1,226 +1,271 @@
-indicator_id,indicator_label,year,status,field_type,field,positive_codes,aggregation,exclude_fields,missing_policy,notes
-bank_account_own_name,Bank account in own name,2006,mapped,column,Q67A;Q67E;Q67F;Q67G;Q67I;Q67K,3,any,,legacy,Codes 3=Have now
-bank_account_own_name,Bank account in own name,2007,mapped,column,Q72_A;Q72_E;Q72_F;Q72_G;Q72_H;Q72_J;Q72_L;Q72_N;Q72_O;Q72_P,3,any,,legacy,Codes 3=Have now
-bank_account_own_name,Bank account in own name,2008,mapped,column,Q105_A;Q105_D;Q105_E;Q105_F;Q105_G;Q105_H;Q105_J;Q105_L;Q105_N;Q105_O;Q105_P,3,any,,legacy,Codes 3=Have now
-bank_account_own_name,Bank account in own name,2009,mapped,column,Q106_A;Q106_D;Q106_E;Q106_F;Q106_G;Q106_K;Q106_L;Q106_M;Q106_O,3,any,,legacy,Codes 3=Have now
-bank_account_own_name,Bank account in own name,2010,mapped,column,Q106_A;Q106_D;Q106_E;Q106_F;Q106_G;Q106_K;Q106_L;Q106_M;Q106_O;Q106_V,4,any,,legacy,"Codes 4=Have now (1=Never had and need, 2=Never had and don't need, 3=Used to have)"
-bank_account_own_name,Bank account in own name,2011,mapped,column,Q25_1;Q25_5;Q25_6;Q25_7;Q25_10;Q25_11;Q25_12;Q25_13;Q25_22;Q25_23,3,any,,legacy,Codes 3=Have now
-bank_account_own_name,Bank account in own name,2012,mapped,column,Q174_,1,single,,legacy,
-bank_account_own_name,Bank account in own name,2013,mapped,column,Q174_,1,single,,legacy,
-bank_account_own_name,Bank account in own name,2014,mapped,column,Q174_,1,single,,legacy,
-bank_account_own_name,Bank account in own name,2015,mapped,column,F1,1,single,,legacy,
-bank_account_own_name,Bank account in own name,2016,mapped,column,F1,1,single,,legacy,
-bank_account_own_name,Bank account in own name,2017,mapped,column,F1,1,single,,legacy,
-bank_account_own_name,Bank account in own name,2018,mapped,column,F1,1,single,,legacy,
-bank_account_own_name,Bank account in own name,2019,mapped,column,F1,1,single,,legacy,
-bank_account_own_name,Bank account in own name,2021,mapped,column,F1,1,single,,legacy,Code 1=Yes; 2=No; 999=Don't know
-burial_society,Burial society membership,2006,mapped,column,Q67AP,3,single,,legacy,
-burial_society,Burial society membership,2007,mapped,column,Q128_A,3,single,,legacy,
-burial_society,Burial society membership,2008,mapped,column,Q170_M,3,single,,legacy,
-burial_society,Burial society membership,2009,mapped,column,Q182_I,3,single,,legacy,
-burial_society,Burial society membership,2010,mapped,column,Q182_I,4,single,,legacy,
-burial_society,Burial society membership,2011,mapped,column,Q56_9,2,single,,legacy,
-burial_society,Burial society membership,2012,mapped,column,Q216_I,3,single,,legacy,
-burial_society,Burial society membership,2013,mapped,column,Q216_I,3,single,,legacy,
-burial_society,Burial society membership,2014,mapped,column,Q216_I,3,single,,legacy,
-burial_society,Burial society membership,2015,mapped,column,I1_09,3,single,,legacy,
-burial_society,Burial society membership,2016,mapped,column,I1_09,3,single,,legacy,
-burial_society,Burial society membership,2017,mapped,column,I1_9,3,single,,legacy,
-burial_society,Burial society membership,2018,mapped,column,I1_9,3,single,,legacy,
-burial_society,Burial society membership,2019,mapped,column,i1_10,3,single,,legacy,
-burial_society,Burial society membership,2021,mapped,column,I1_10,3,single,,legacy,Code 3=Have it in my name; 4=Covered by somebody else excluded; follows 2019 product-grid definition
-credit_card,Has credit card,2006,mapped,column,Q67H,3,single,,legacy,
-credit_card,Has credit card,2007,mapped,column,Q72_I,3,single,,legacy,
-credit_card,Has credit card,2008,mapped,column,Q105_I,3,single,,legacy,
-credit_card,Has credit card,2009,mapped,column,Q106_H,3,single,,legacy,
-credit_card,Has credit card,2010,mapped,column,Q106_H,4,single,,legacy,"Codes 4=Have now (1=Never had and need, 2=Never had and don't need, 3=Used to have)"
-credit_card,Has credit card,2011,mapped,column,Q25_16,3,single,,legacy,Codes 3=Have now
-credit_card,Has credit card,2012,mapped,column,Q178_F,3,single,,legacy,
-credit_card,Has credit card,2013,mapped,column,Q178_F,3,single,,legacy,
-credit_card,Has credit card,2014,mapped,column,Q178_F,3,single,,legacy,
-credit_card,Has credit card,2015,mapped,column,F7_6,3,single,,legacy,
-credit_card,Has credit card,2016,mapped,column,F7_5,3,single,,legacy,
-credit_card,Has credit card,2017,mapped,column,F7_6,3,single,,legacy,
-credit_card,Has credit card,2018,mapped,column,F7_6,3,single,,legacy,
-credit_card,Has credit card,2019,mapped,column,F7_04,3,single,,legacy,
-credit_card,Has credit card,2021,mapped,column,F7_4,3,single,,legacy,Code 3=Have now; no zero padding in 2021 field name
-electricity_access,Home has electricity,2006,mapped,column,Q196Q,1,single,,legacy,LSM electricity item; 1=Yes
-electricity_access,Home has electricity,2007,not_available,,,,,,,Excluded: only electric-stove ownership proxy available in 2007.
-electricity_access,Home has electricity,2008,mapped,column,Q221_Q,1,single,,legacy,
-electricity_access,Home has electricity,2009,mapped,column,Q229_R,1,single,,legacy,
-electricity_access,Home has electricity,2010,not_available,,,,,,,Excluded: only primary cooking fuel proxy available in 2010.
-electricity_access,Home has electricity,2011,mapped,column,Q89_,1,single,,legacy,Primary cooking fuel; 1=Electricity
-electricity_access,Home has electricity,2012,mapped,column,Q106_,1,single,,legacy,
-electricity_access,Home has electricity,2013,mapped,column,Q106_,1,single,,legacy,
-electricity_access,Home has electricity,2014,mapped,column,Q106_,1,single,,legacy,
-electricity_access,Home has electricity,2015,mapped,column,A5,1,single,,legacy,
-electricity_access,Home has electricity,2016,mapped,column,A5,1,single,,legacy,
-electricity_access,Home has electricity,2017,mapped,column,A5,1,single,,legacy,
-electricity_access,Home has electricity,2018,mapped,column,A5,1,single,,legacy,
-electricity_access,Home has electricity,2019,mapped,column,M10A,1,single,,legacy,
-electricity_access,Home has electricity,2021,mapped,column,M10a,1,single,,legacy,Code 1=Yes; direct household electricity question
-food_insecurity_often,Often went without food due to lack of money,2006,mapped,column,Q187A,1,single,,legacy,
-food_insecurity_often,Often went without food due to lack of money,2007,mapped,column,Q196_A,1,single,,legacy,
-food_insecurity_often,Often went without food due to lack of money,2008,mapped,column,Q216_A,1,single,,legacy,
-food_insecurity_often,Often went without food due to lack of money,2009,mapped,column,Q225_A,1,single,,legacy,
-food_insecurity_often,Often went without food due to lack of money,2010,mapped,column,Q225_A,1,single,,legacy,
-food_insecurity_often,Often went without food due to lack of money,2011,not_available,,,,,,,Excluded: 2011 asks a binary yes/no item rather than the frequency scale.
-food_insecurity_often,Often went without food due to lack of money,2012,mapped,column,Q164_A,1,single,,legacy,
-food_insecurity_often,Often went without food due to lack of money,2013,mapped,column,Q164_A,1,single,,legacy,
-food_insecurity_often,Often went without food due to lack of money,2014,mapped,column,Q164_A,1,single,,legacy,
-food_insecurity_often,Often went without food due to lack of money,2015,not_available,,,,,,,Comparable food-insecurity frequency item not included in 2015.
-food_insecurity_often,Often went without food due to lack of money,2016,mapped,column,L15_1,1,single,,legacy,"Codes 1=Often, 2=Sometimes, 3=Rarely, 4=Never"
-food_insecurity_often,Often went without food due to lack of money,2017,mapped,column,L15_1,1,single,,legacy,"Codes 1=Often, 2=Sometimes, 3=Rarely, 4=Never, 20=Don't know"
-food_insecurity_often,Often went without food due to lack of money,2018,mapped,column,L15_1,1,single,,legacy,"Codes 1=Often, 2=Sometimes, 3=Rarely, 4=Never, 20=Don't know"
-food_insecurity_often,Often went without food due to lack of money,2019,not_available,,,,,,,Comparable food-insecurity frequency item not included in 2019.
-food_insecurity_often,Often went without food due to lack of money,2021,not_available,,,,,,,Comparable food-insecurity frequency item not included in 2021.
-funeral_insurance,Funeral insurance coverage,2006,mapped,column,Q67AI;Q67AJ;Q67AK;Q67AL;Q67AM;Q67AN;Q67AO,3,any,,legacy,
-funeral_insurance,Funeral insurance coverage,2007,mapped,prefix,Q128_,3,any,Q128_A,legacy,
-funeral_insurance,Funeral insurance coverage,2008,mapped,prefix,Q170_,3,any,Q170_M,legacy,
-funeral_insurance,Funeral insurance coverage,2009,mapped,prefix,Q182_,3,any,Q182_I,legacy,
-funeral_insurance,Funeral insurance coverage,2010,mapped,prefix,Q182_,4,any,Q182_I,legacy,
-funeral_insurance,Funeral insurance coverage,2011,mapped,prefix,Q56_,2,any,Q56_9,legacy,
-funeral_insurance,Funeral insurance coverage,2012,mapped,prefix,Q216_,3,any,Q216_I,legacy,
-funeral_insurance,Funeral insurance coverage,2013,mapped,prefix,Q216_,3,any,Q216_I,legacy,
-funeral_insurance,Funeral insurance coverage,2014,mapped,prefix,Q216_,3,any,Q216_I,legacy,
-funeral_insurance,Funeral insurance coverage,2015,mapped,prefix,I1_,3,any,I1_09,legacy,
-funeral_insurance,Funeral insurance coverage,2016,mapped,prefix,I1_,3,any,I1_09,legacy,
-funeral_insurance,Funeral insurance coverage,2017,mapped,prefix,I1_,3,any,I1_9,legacy,
-funeral_insurance,Funeral insurance coverage,2018,mapped,prefix,I1_,3,any,I1_9,legacy,
-funeral_insurance,Funeral insurance coverage,2019,mapped,prefix,i1_,3,any,i1_10,legacy,
-funeral_insurance,Funeral insurance coverage,2021,mapped,prefix,I1_,3,any,I1_10,legacy,Code 3=Have it in my name; excludes burial society and code 4=Covered by somebody else; code 5=Don't know
-home_loan,Has home loan,2006,mapped,column,Q67M;Q67N,3,any,,legacy,
-home_loan,Has home loan,2007,mapped,column,Q72_Q;Q72_R,3,any,,legacy,
-home_loan,Has home loan,2008,mapped,column,Q105_Q,3,single,,legacy,
-home_loan,Has home loan,2009,mapped,column,Q106_P,3,single,,legacy,
-home_loan,Has home loan,2010,mapped,column,Q106_P,4,single,,legacy,"Codes 4=Have now (1=Never had and need, 2=Never had and don't need, 3=Used to have)"
-home_loan,Has home loan,2011,mapped,column,Q25_17,3,single,,legacy,Codes 3=Have now
-home_loan,Has home loan,2012,mapped,column,Q178_J,3,single,,legacy,
-home_loan,Has home loan,2013,mapped,column,Q178_J,3,single,,legacy,
-home_loan,Has home loan,2014,mapped,column,Q178_J,3,single,,legacy,
-home_loan,Has home loan,2015,mapped,column,F7_10,3,single,,legacy,
-home_loan,Has home loan,2016,mapped,column,F7_10,3,single,,legacy,
-home_loan,Has home loan,2017,mapped,column,F7_10,3,single,,legacy,
-home_loan,Has home loan,2018,mapped,column,F7_10,3,single,,legacy,
-home_loan,Has home loan,2019,mapped,column,F7_07,3,single,,legacy,
-home_loan,Has home loan,2021,mapped,column,F7_7,3,single,,legacy,Code 3=Have now; bank or bond originator home loan
-housing_owner_mortgage,Owner paying a mortgage or bond,2006,not_available,,,,,,,Mortgage/bond tenure subcategory not distinguished prior to 2010.
-housing_owner_mortgage,Owner paying a mortgage or bond,2007,not_available,,,,,,,Mortgage/bond tenure subcategory not distinguished prior to 2010.
-housing_owner_mortgage,Owner paying a mortgage or bond,2008,not_available,,,,,,,Mortgage/bond tenure subcategory not distinguished prior to 2010.
-housing_owner_mortgage,Owner paying a mortgage or bond,2009,not_available,,,,,,,Mortgage/bond tenure subcategory not distinguished prior to 2010.
-housing_owner_mortgage,Owner paying a mortgage or bond,2010,mapped,column,Q242_,2,single,,exclude,
-housing_owner_mortgage,Owner paying a mortgage or bond,2011,mapped,column,Q84_,2,single,,exclude,
-housing_owner_mortgage,Owner paying a mortgage or bond,2012,mapped,column,Q103_,1,single,,exclude,
-housing_owner_mortgage,Owner paying a mortgage or bond,2013,mapped,column,Q103_,1,single,,exclude,
-housing_owner_mortgage,Owner paying a mortgage or bond,2014,mapped,column,Q103_,1,single,,exclude,
-housing_owner_mortgage,Owner paying a mortgage or bond,2015,mapped,column,A2,1,single,,exclude,
-housing_owner_mortgage,Owner paying a mortgage or bond,2016,mapped,column,A2a,1,single,,exclude,
-housing_owner_mortgage,Owner paying a mortgage or bond,2017,mapped,column,A2a,1,single,,exclude,
-housing_owner_mortgage,Owner paying a mortgage or bond,2018,mapped,column,A2a,1,single,,exclude,
-housing_owner_mortgage,Owner paying a mortgage or bond,2019,mapped,column,M11,1,single,,exclude,
-housing_owner_mortgage,Owner paying a mortgage or bond,2021,mapped,column,M11,1,single,,exclude,Code 1=Is paying off a bond or home loan
-housing_tenure_rent_free,Household occupies dwelling rent-free,2006,not_available,,,,,,,Rent-free tenure subcategory not distinguished prior to 2010.
-housing_tenure_rent_free,Household occupies dwelling rent-free,2007,not_available,,,,,,,Rent-free tenure subcategory not distinguished prior to 2010.
-housing_tenure_rent_free,Household occupies dwelling rent-free,2008,not_available,,,,,,,Rent-free tenure subcategory not distinguished prior to 2010.
-housing_tenure_rent_free,Household occupies dwelling rent-free,2009,not_available,,,,,,,Rent-free tenure subcategory not distinguished prior to 2010.
-housing_tenure_rent_free,Household occupies dwelling rent-free,2010,mapped,column,Q242_,4,single,,exclude,
-housing_tenure_rent_free,Household occupies dwelling rent-free,2011,mapped,column,Q84_,4,single,,exclude,
-housing_tenure_rent_free,Household occupies dwelling rent-free,2012,mapped,column,Q103_,4,single,,exclude,
-housing_tenure_rent_free,Household occupies dwelling rent-free,2013,mapped,column,Q103_,4,single,,exclude,
-housing_tenure_rent_free,Household occupies dwelling rent-free,2014,mapped,column,Q103_,4,single,,exclude,
-housing_tenure_rent_free,Household occupies dwelling rent-free,2015,mapped,column,A2,4,single,,exclude,
-housing_tenure_rent_free,Household occupies dwelling rent-free,2016,mapped,column,A2a,4,single,,exclude,
-housing_tenure_rent_free,Household occupies dwelling rent-free,2017,mapped,column,A2a,4,single,,exclude,
-housing_tenure_rent_free,Household occupies dwelling rent-free,2018,mapped,column,A2a,4,single,,exclude,
-housing_tenure_rent_free,Household occupies dwelling rent-free,2019,mapped,column,M11,4,single,,exclude,
-housing_tenure_rent_free,Household occupies dwelling rent-free,2021,mapped,column,M11,4,single,,exclude,Code 4=Does not own the home and does not pay anything for the home
-housing_tenure_renter,Household rents its dwelling,2006,mapped,column,Q104,2,single,,exclude,
-housing_tenure_renter,Household rents its dwelling,2007,mapped,column,Q87_,2,single,,exclude,
-housing_tenure_renter,Household rents its dwelling,2008,mapped,column,Q125_,2,single,,exclude,
-housing_tenure_renter,Household rents its dwelling,2009,mapped,column,Q242_,2,single,,exclude,
-housing_tenure_renter,Household rents its dwelling,2010,mapped,column,Q242_,3,single,,exclude,
-housing_tenure_renter,Household rents its dwelling,2011,mapped,column,Q84_,3,single,,exclude,
-housing_tenure_renter,Household rents its dwelling,2012,mapped,column,Q103_,3,single,,exclude,
-housing_tenure_renter,Household rents its dwelling,2013,mapped,column,Q103_,3,single,,exclude,
-housing_tenure_renter,Household rents its dwelling,2014,mapped,column,Q103_,3,single,,exclude,
-housing_tenure_renter,Household rents its dwelling,2015,mapped,column,A2,3,single,,exclude,
-housing_tenure_renter,Household rents its dwelling,2016,mapped,column,A2a,3,single,,exclude,
-housing_tenure_renter,Household rents its dwelling,2017,mapped,column,A2a,3,single,,exclude,
-housing_tenure_renter,Household rents its dwelling,2018,mapped,column,A2a,3,single,,exclude,
-housing_tenure_renter,Household rents its dwelling,2019,mapped,column,M11,3,single,,exclude,
-housing_tenure_renter,Household rents its dwelling,2021,mapped,column,M11,3,single,,exclude,Code 3=Rents the house
-life_insurance,Life insurance coverage,2006,mapped,column,Q67BC,3,single,,legacy,
-life_insurance,Life insurance coverage,2007,mapped,column,Q145_A,3,single,,legacy,
-life_insurance,Life insurance coverage,2008,mapped,column,Q149_M,3,single,,legacy,
-life_insurance,Life insurance coverage,2009,mapped,column,Q151_M,3,single,,legacy,
-life_insurance,Life insurance coverage,2010,mapped,column,Q151_M,3,single,,legacy,
-life_insurance,Life insurance coverage,2011,mapped,column,Q45_13,2,single,,legacy,
-life_insurance,Life insurance coverage,2012,mapped,column,Q207_L,3,single,,legacy,
-life_insurance,Life insurance coverage,2013,mapped,column,Q207_L,3,single,,legacy,
-life_insurance,Life insurance coverage,2014,mapped,column,Q207_L,3,single,,legacy,
-life_insurance,Life insurance coverage,2015,mapped,column,H1_12,3,single,,legacy,
-life_insurance,Life insurance coverage,2016,mapped,column,H1_12,3,single,,legacy,
-life_insurance,Life insurance coverage,2017,mapped,column,H1_12,3,single,,legacy,
-life_insurance,Life insurance coverage,2018,mapped,column,H1a_12,3,single,,legacy,
-life_insurance,Life insurance coverage,2019,mapped,column,H3a_13,3,single,,legacy,
-life_insurance,Life insurance coverage,2021,mapped,column,H3a_13,3,single,,legacy,Code 3=Have it in my name; code 4=Covered by somebody else excluded as in 2019
-mashonisa_borrowing,Borrowed from mashonisa or loan shark,2006,mapped,column,Q67Y,3,single,,legacy,
-mashonisa_borrowing,Borrowed from mashonisa or loan shark,2007,mapped,column,Q92_H,3,single,,legacy,
-mashonisa_borrowing,Borrowed from mashonisa or loan shark,2008,mapped,column,Q129_C,3,single,,legacy,
-mashonisa_borrowing,Borrowed from mashonisa or loan shark,2009,mapped,column,Q128_C,3,single,,legacy,
-mashonisa_borrowing,Borrowed from mashonisa or loan shark,2010,mapped,column,Q128_C,3,single,,legacy,
-mashonisa_borrowing,Borrowed from mashonisa or loan shark,2011,mapped,column,Q36_4,1,single,,legacy,"Codes 1=Yes, 2=No"
-mashonisa_borrowing,Borrowed from mashonisa or loan shark,2012,mapped,column,Q192_D,1,single,,legacy,
-mashonisa_borrowing,Borrowed from mashonisa or loan shark,2013,mapped,column,Q192_D,1,single,,legacy,
-mashonisa_borrowing,Borrowed from mashonisa or loan shark,2014,mapped,column,Q192_D,1,single,,legacy,
-mashonisa_borrowing,Borrowed from mashonisa or loan shark,2015,mapped,column,G3_04,1,single,,legacy,"Code 1=Yes, 2=No"
-mashonisa_borrowing,Borrowed from mashonisa or loan shark,2016,mapped,column,G3_04,1,single,,legacy,"Code 1=Yes, 0=No"
-mashonisa_borrowing,Borrowed from mashonisa or loan shark,2017,mapped,column,G3_4,1,single,,legacy,"Code 1=Yes, 0=No"
-mashonisa_borrowing,Borrowed from mashonisa or loan shark,2018,mapped,column,G3_4,1,single,,legacy,"Code 1=Yes, 0=No"
-mashonisa_borrowing,Borrowed from mashonisa or loan shark,2019,mapped,column,G3_6,1,single,,legacy,"Code 1=Yes, 2=No"
-mashonisa_borrowing,Borrowed from mashonisa or loan shark,2021,mapped,column,G3_6,1,single,,legacy,Past 12 months; 1=Yes; 0=No; nulls treated as non-positive under the legacy policy
-retirement_product,"Has retirement annuity, provident, or pension fund",2006,mapped,column,Q67BJ;Q67BK;Q67BL,3,any,,legacy,
-retirement_product,"Has retirement annuity, provident, or pension fund",2007,mapped,column,Q155_A;Q155_B;Q155_C,3,any,,legacy,
-retirement_product,"Has retirement annuity, provident, or pension fund",2008,mapped,column,Q186_A;Q186_B;Q186_C,3,any,,legacy,
-retirement_product,"Has retirement annuity, provident, or pension fund",2009,mapped,column,Q193_A;Q193_B;Q193_C,3,any,,legacy,
-retirement_product,"Has retirement annuity, provident, or pension fund",2010,mapped,column,Q193_A;Q193_B;Q193_C,3,any,,legacy,"Codes 3=Have now, 4=Don't know"
-retirement_product,"Has retirement annuity, provident, or pension fund",2011,mapped,column,Q60_1;Q60_2;Q60_3,2,any,,legacy,Codes 2=Have now
-retirement_product,"Has retirement annuity, provident, or pension fund",2012,mapped,column,Q221_A;Q221_B;Q221_C,2,any,,legacy,
-retirement_product,"Has retirement annuity, provident, or pension fund",2013,mapped,column,Q221_A;Q221_B;Q221_C,2,any,,legacy,
-retirement_product,"Has retirement annuity, provident, or pension fund",2014,mapped,column,Q221_A;Q221_B;Q221_C,2,any,,legacy,
-retirement_product,"Has retirement annuity, provident, or pension fund",2015,not_available,,,,,,,Comparable retirement product block not mapped in 2015.
-retirement_product,"Has retirement annuity, provident, or pension fund",2016,mapped,column,J1_1;J1_2;J1_3,2,any,,legacy,"Codes 1=Do not have, 2=Have now"
-retirement_product,"Has retirement annuity, provident, or pension fund",2017,mapped,column,J1_1;J1_2;J1_3,2,any,,legacy,"Codes 1=Do not have, 2=Have now"
-retirement_product,"Has retirement annuity, provident, or pension fund",2018,mapped,column,J1_1;J1_2;J1_3,2,any,,legacy,"Codes 1=Do not have, 2=Have now"
-retirement_product,"Has retirement annuity, provident, or pension fund",2019,mapped,column,J1_1;J1_2;J1_3,2,any,,legacy,"Codes 1=Do not have, 2=Have now"
-retirement_product,"Has retirement annuity, provident, or pension fund",2021,mapped,column,J1_1;J1_2;J1_3,2,any,,legacy,Codes 1=Do not have; 2=Have now; 3=Don't know
-stokvel_membership,Membership of a stokvel,2006,mapped,column,Q67BT,3,single,,legacy,
-stokvel_membership,Membership of a stokvel,2007,mapped,column,Q162_F,3,single,,legacy,
-stokvel_membership,Membership of a stokvel,2008,mapped,column,Q193_G,3,single,,legacy,
-stokvel_membership,Membership of a stokvel,2009,mapped,column,Q202_I,3,single,,legacy,
-stokvel_membership,Membership of a stokvel,2010,mapped,column,Q202_I,3,single,,legacy,
-stokvel_membership,Membership of a stokvel,2011,mapped,column,Q65_15,2,single,,legacy,"Codes 1=Don't have, 2=Have now, 3=DK, 4=NA"
-stokvel_membership,Membership of a stokvel,2012,mapped,column,Q114_D,1,single,,legacy,
-stokvel_membership,Membership of a stokvel,2013,mapped,column,Q114_D,1,single,,legacy,
-stokvel_membership,Membership of a stokvel,2014,mapped,column,Q114_D,1,single,,legacy,
-stokvel_membership,Membership of a stokvel,2015,mapped,column,A7_2,1,single,,legacy,
-stokvel_membership,Membership of a stokvel,2016,mapped,column,A7_4,1,single,,legacy,
-stokvel_membership,Membership of a stokvel,2017,mapped,column,A7_4,1,single,,legacy,
-stokvel_membership,Membership of a stokvel,2018,mapped,column,A7_4,1,single,,legacy,
-stokvel_membership,Membership of a stokvel,2019,mapped,column,C7_2,1,single,,legacy,
-stokvel_membership,Membership of a stokvel,2021,mapped,column,C7_2,1,single,,legacy,Code 1=Yes; 0=No; social-group membership as in 2019
-vehicle_finance_current,Current formal vehicle finance,2006,mapped,column,Q67AB,3,single,,exclude,Bank or dealer finance
-vehicle_finance_current,Current formal vehicle finance,2007,mapped,column,Q92_L,3,single,,exclude,Bank or dealer finance
-vehicle_finance_current,Current formal vehicle finance,2008,mapped,column,Q105_R,3,single,,exclude,Bank or dealer finance
-vehicle_finance_current,Current formal vehicle finance,2009,mapped,column,Q128_L,3,single,,exclude,Borrowing now from a bank or via a dealer
-vehicle_finance_current,Current formal vehicle finance,2010,mapped,column,Q128_L,3,single,,exclude,Borrowing now from a bank or via a dealer
-vehicle_finance_current,Current formal vehicle finance,2011,mapped,column,Q25_18,3,single,,exclude,Bank or dealer finance held now
-vehicle_finance_current,Current formal vehicle finance,2012,mapped,column,Q178_C,3,single,,exclude,Bank or dealer finance held now
-vehicle_finance_current,Current formal vehicle finance,2013,mapped,column,Q178_C,3,single,,exclude,Bank or dealer finance held now
-vehicle_finance_current,Current formal vehicle finance,2014,mapped,column,Q178_C,3,single,,exclude,Bank or dealer finance held now
-vehicle_finance_current,Current formal vehicle finance,2015,mapped,column,F7_3,3,single,,exclude,Bank or dealer finance held now
-vehicle_finance_current,Current formal vehicle finance,2016,mapped,column,F7_3,3,single,,exclude,Bank or dealer finance held now
-vehicle_finance_current,Current formal vehicle finance,2017,mapped,column,F7_3,3,single,,exclude,Bank or dealer finance held now
-vehicle_finance_current,Current formal vehicle finance,2018,mapped,column,F7_3,3,single,,exclude,Bank or dealer finance held now
-vehicle_finance_current,Current formal vehicle finance,2019,mapped,column,F7_03,3,single,,exclude,Bank or dealer finance held now
-vehicle_finance_current,Current formal vehicle finance,2021,mapped,column,F7_3,3,single,,exclude,Code 3=Have now; bank or dealer finance; no zero padding in 2021 field name
+indicator_id,indicator_label,year,status,field_type,field,positive_codes,aggregation,exclude_fields,missing_policy,missing_codes,screen_field,screen_zero_codes,break_flag,notes
+bank_account_own_name,Bank account in own name,2006,mapped,column,Q67A;Q67E;Q67F;Q67G;Q67I;Q67K,3,any,,exclude,,,,,Codes 3=Have now
+bank_account_own_name,Bank account in own name,2007,mapped,column,Q72_A;Q72_E;Q72_F;Q72_G;Q72_H;Q72_J;Q72_L;Q72_N;Q72_O;Q72_P,3,any,,exclude,,,,,Codes 3=Have now
+bank_account_own_name,Bank account in own name,2008,mapped,column,Q105_A;Q105_D;Q105_E;Q105_F;Q105_G;Q105_H;Q105_J;Q105_L;Q105_N;Q105_O;Q105_P,3,any,,exclude,,,,,Codes 3=Have now
+bank_account_own_name,Bank account in own name,2009,mapped,column,Q106_A;Q106_D;Q106_E;Q106_F;Q106_G;Q106_K;Q106_L;Q106_M;Q106_O,3,any,,exclude,,,,,Codes 3=Have now
+bank_account_own_name,Bank account in own name,2010,mapped,column,Q106_A;Q106_D;Q106_E;Q106_F;Q106_G;Q106_K;Q106_L;Q106_M;Q106_O;Q106_V,4,any,,exclude,,,,,"Codes 4=Have now (1=Never had and need, 2=Never had and don't need, 3=Used to have)"
+bank_account_own_name,Bank account in own name,2011,mapped,column,Q25_1;Q25_5;Q25_6;Q25_7;Q25_10;Q25_11;Q25_12;Q25_13;Q25_22;Q25_23,3,any,,exclude,,,,,Codes 3=Have now
+bank_account_own_name,Bank account in own name,2012,mapped,column,Q174_,1,single,,exclude,,,,instrument_break,
+bank_account_own_name,Bank account in own name,2013,mapped,column,Q174_,1,single,,exclude,,,,,
+bank_account_own_name,Bank account in own name,2014,mapped,column,Q174_,1,single,,exclude,,,,,
+bank_account_own_name,Bank account in own name,2015,mapped,column,F1,1,single,,exclude,,,,,
+bank_account_own_name,Bank account in own name,2016,mapped,column,F1,1,single,,exclude,,,,,
+bank_account_own_name,Bank account in own name,2017,mapped,column,F1,1,single,,exclude,,,,,
+bank_account_own_name,Bank account in own name,2018,mapped,column,F1,1,single,,exclude,,,,,
+bank_account_own_name,Bank account in own name,2019,mapped,column,F1,1,single,,exclude,,,,,
+bank_account_own_name,Bank account in own name,2021,mapped,column,F1,1,single,,exclude,,,,,Code 1=Yes; 2=No; 999=Don't know
+burial_society,Burial society membership,2006,mapped,column,Q67AP,3,single,,exclude,,,,,
+burial_society,Burial society membership,2007,mapped,column,Q128_A,3,single,,exclude,,,,wording_break,
+burial_society,Burial society membership,2008,mapped,column,Q170_M,3,single,,exclude,,,,,
+burial_society,Burial society membership,2009,mapped,column,Q182_I,3,single,,exclude,,,,,
+burial_society,Burial society membership,2010,mapped,column,Q182_I,4,single,,exclude,,,,,
+burial_society,Burial society membership,2011,mapped,column,Q56_9,2,single,,exclude,,,,scale_break,
+burial_society,Burial society membership,2012,mapped,column,Q216_I,3,single,,exclude,,,,provider_break,
+burial_society,Burial society membership,2013,mapped,column,Q216_I,3,single,,exclude,,,,,
+burial_society,Burial society membership,2014,mapped,column,Q216_I,3,single,,exclude,,,,,
+burial_society,Burial society membership,2015,mapped,column,I1_09,3,single,,exclude,,,,,
+burial_society,Burial society membership,2016,mapped,column,I1_09,3,single,,exclude,,,,,
+burial_society,Burial society membership,2017,mapped,column,I1_9,3,single,,exclude,,,,,
+burial_society,Burial society membership,2018,mapped,column,I1_9,3,single,,exclude,,,,,
+burial_society,Burial society membership,2019,mapped,column,i1_10,3,single,,exclude,,,,,
+burial_society,Burial society membership,2021,mapped,column,I1_10,3,single,,exclude,,,,routing_break,Code 3=Have it in my name; 2021 CAPI script autofills I1_10=3 whenever C7_3=1 (routing break vs 2019)
+credit_card,Has credit card,2006,mapped,column,Q67H,3,single,,exclude,,,,,
+credit_card,Has credit card,2007,mapped,column,Q72_I,3,single,,exclude,,,,,
+credit_card,Has credit card,2008,mapped,column,Q105_I,3,single,,exclude,,,,,
+credit_card,Has credit card,2009,mapped,column,Q106_H,3,single,,exclude,,,,,
+credit_card,Has credit card,2010,mapped,column,Q106_H,4,single,,exclude,,,,,"Codes 4=Have now (1=Never had and need, 2=Never had and don't need, 3=Used to have)"
+credit_card,Has credit card,2011,mapped,column,Q25_16,3,single,,exclude,,,,,Codes 3=Have now
+credit_card,Has credit card,2012,mapped,column,Q178_F,3,single,,exclude,,,,,
+credit_card,Has credit card,2013,mapped,column,Q178_F,3,single,,exclude,,,,,
+credit_card,Has credit card,2014,mapped,column,Q178_F,3,single,,exclude,,,,,
+credit_card,Has credit card,2015,mapped,column,F7_6,3,single,,exclude,,,,,
+credit_card,Has credit card,2016,mapped,column,F7_5,3,single,,exclude,,,,,
+credit_card,Has credit card,2017,mapped,column,F7_6,3,single,,exclude,,,,,
+credit_card,Has credit card,2018,mapped,column,F7_6,3,single,,exclude,,,,,
+credit_card,Has credit card,2019,mapped,column,F7_04,3,single,,exclude,,,,,
+credit_card,Has credit card,2021,mapped,column,F7_4,3,single,,exclude,,,,,Code 3=Have now; no zero padding in 2021 field name
+electricity_access,Home has electricity,2006,mapped,column,Q196Q,1,single,,exclude,,,,,LSM electricity item; 1=Yes
+electricity_access,Home has electricity,2007,not_available,,,,,,,,,,,Excluded: only electric-stove ownership proxy available in 2007.
+electricity_access,Home has electricity,2008,mapped,column,Q221_Q,1,single,,exclude,,,,,
+electricity_access,Home has electricity,2009,mapped,column,Q229_R,1,single,,exclude,,,,,
+electricity_access,Home has electricity,2010,not_available,,,,,,,,,,,Excluded: only primary cooking fuel proxy available in 2010.
+electricity_access,Home has electricity,2011,not_available,,,,,,,,,,,Excluded: only primary cooking fuel proxy (Q89_) available in 2011.
+electricity_access,Home has electricity,2012,mapped,column,Q106_,1,single,,exclude,,,,instrument_break,
+electricity_access,Home has electricity,2013,mapped,column,Q106_,1,single,,exclude,,,,,
+electricity_access,Home has electricity,2014,mapped,column,Q106_,1,single,,exclude,,,,,
+electricity_access,Home has electricity,2015,mapped,column,A5,1,single,,exclude,,,,,
+electricity_access,Home has electricity,2016,mapped,column,A5,1,single,,exclude,,,,,
+electricity_access,Home has electricity,2017,mapped,column,A5,1,single,,exclude,,,,,
+electricity_access,Home has electricity,2018,mapped,column,A5,1,single,,exclude,,,,,
+electricity_access,Home has electricity,2019,mapped,column,M10A,1,single,,exclude,,,,,
+electricity_access,Home has electricity,2021,mapped,column,M10a,1,single,,exclude,,,,,Code 1=Yes; direct household electricity question
+food_insecurity_often,Often went without food due to lack of money,2006,mapped,column,Q187A,1,single,,exclude,,,,,
+food_insecurity_often,Often went without food due to lack of money,2007,mapped,column,Q196_A,1,single,,exclude,,,,,
+food_insecurity_often,Often went without food due to lack of money,2008,mapped,column,Q216_A,1,single,,exclude,,,,,
+food_insecurity_often,Often went without food due to lack of money,2009,mapped,column,Q225_A,1,single,,exclude,,,,,
+food_insecurity_often,Often went without food due to lack of money,2010,mapped,column,Q225_A,1,single,,exclude,,,,,
+food_insecurity_often,Often went without food due to lack of money,2011,not_available,,,,,,,,,,,Excluded: 2011 asks a binary yes/no item rather than the frequency scale.
+food_insecurity_often,Often went without food due to lack of money,2012,mapped,column,Q164_A,1,single,,exclude,,,,,
+food_insecurity_often,Often went without food due to lack of money,2013,mapped,column,Q164_A,1,single,,exclude,,,,,
+food_insecurity_often,Often went without food due to lack of money,2014,mapped,column,Q164_A,1,single,,exclude,,,,,
+food_insecurity_often,Often went without food due to lack of money,2015,not_available,,,,,,,,,,,Comparable food-insecurity frequency item not included in 2015.
+food_insecurity_often,Often went without food due to lack of money,2016,mapped,column,L15_1,1,single,,exclude,,,,,"Codes 1=Often, 2=Sometimes, 3=Rarely, 4=Never"
+food_insecurity_often,Often went without food due to lack of money,2017,mapped,column,L15_1,1,single,,exclude,,,,,"Codes 1=Often, 2=Sometimes, 3=Rarely, 4=Never, 20=Don't know"
+food_insecurity_often,Often went without food due to lack of money,2018,mapped,column,L15_1,1,single,,exclude,,,,,"Codes 1=Often, 2=Sometimes, 3=Rarely, 4=Never, 20=Don't know"
+food_insecurity_often,Often went without food due to lack of money,2019,not_available,,,,,,,,,,,Comparable food-insecurity frequency item not included in 2019.
+food_insecurity_often,Often went without food due to lack of money,2021,not_available,,,,,,,,,,,Comparable food-insecurity frequency item not included in 2021.
+funeral_insurance,Funeral insurance coverage,2006,mapped,column,Q67AI;Q67AJ;Q67AK;Q67AL;Q67AM;Q67AN;Q67AO,3,any,,exclude,,,,,
+funeral_insurance,Funeral insurance coverage,2007,mapped,prefix,Q128_,3,any,Q128_A,exclude,,,,,
+funeral_insurance,Funeral insurance coverage,2008,mapped,prefix,Q170_,3,any,Q170_M,exclude,,,,,
+funeral_insurance,Funeral insurance coverage,2009,mapped,prefix,Q182_,3,any,Q182_I,exclude,,,,,
+funeral_insurance,Funeral insurance coverage,2010,mapped,prefix,Q182_,4,any,Q182_I,exclude,,,,,
+funeral_insurance,Funeral insurance coverage,2011,mapped,prefix,Q56_,2,any,Q56_9,exclude,,,,scale_break,
+funeral_insurance,Funeral insurance coverage,2012,mapped,prefix,Q216_,3,any,Q216_I,exclude,,,,,
+funeral_insurance,Funeral insurance coverage,2013,mapped,prefix,Q216_,3,any,Q216_I,exclude,,,,,
+funeral_insurance,Funeral insurance coverage,2014,mapped,prefix,Q216_,3,any,Q216_I,exclude,,,,,
+funeral_insurance,Funeral insurance coverage,2015,mapped,prefix,I1_,3,any,I1_09,exclude,,,,,
+funeral_insurance,Funeral insurance coverage,2016,mapped,prefix,I1_,3,any,I1_09,exclude,,,,,
+funeral_insurance,Funeral insurance coverage,2017,mapped,prefix,I1_,3,any,I1_9,exclude,,,,,
+funeral_insurance,Funeral insurance coverage,2018,mapped,prefix,I1_,3,any,I1_9,exclude,,,,,
+funeral_insurance,Funeral insurance coverage,2019,mapped,prefix,i1_,3,any,i1_10,exclude,,,,,
+funeral_insurance,Funeral insurance coverage,2021,mapped,prefix,I1_,3,any,I1_10,exclude,,,,,Code 3=Have it in my name; excludes burial society and code 4=Covered by somebody else; code 5=Don't know
+home_loan,Has home loan,2006,mapped,column,Q67M;Q67N,3,any,,exclude,,,,,
+home_loan,Has home loan,2007,mapped,column,Q72_Q;Q72_R,3,any,,exclude,,,,,
+home_loan,Has home loan,2008,mapped,column,Q105_Q,3,single,,exclude,,,,wording_restriction,Wording restricted to one of the big banks
+home_loan,Has home loan,2009,mapped,column,Q106_P,3,single,,exclude,,,,wording_restriction,Wording restricted to one of the big banks
+home_loan,Has home loan,2010,mapped,column,Q106_P,4,single,,exclude,,,,wording_restriction,"Codes 4=Have now (1=Never had and need, 2=Never had and don't need, 3=Used to have); Wording restricted to one of the big banks"
+home_loan,Has home loan,2011,mapped,column,Q25_17,3,single,,exclude,,,,,Codes 3=Have now
+home_loan,Has home loan,2012,mapped,column,Q178_J,3,single,,exclude,,,,,
+home_loan,Has home loan,2013,mapped,column,Q178_J,3,single,,exclude,,,,,
+home_loan,Has home loan,2014,mapped,column,Q178_J,3,single,,exclude,,,,,
+home_loan,Has home loan,2015,mapped,column,F7_10,3,single,,exclude,,,,,
+home_loan,Has home loan,2016,mapped,column,F7_10,3,single,,exclude,,,,,
+home_loan,Has home loan,2017,mapped,column,F7_10,3,single,,exclude,,,,,
+home_loan,Has home loan,2018,mapped,column,F7_10,3,single,,exclude,,,,,
+home_loan,Has home loan,2019,mapped,column,F7_07,3,single,,exclude,,,,,
+home_loan,Has home loan,2021,mapped,column,F7_7,3,single,,exclude,,,,,Code 3=Have now; bank or bond originator home loan
+housing_tenure_owner,Adults living in an owned home,2006,not_available,,,,,,,,,,,Excluded: 2006-2009 lack mortgage/outright/rent-free categories.
+housing_tenure_owner,Adults living in an owned home,2007,not_available,,,,,,,,,,,Excluded: 2006-2009 lack mortgage/outright/rent-free categories.
+housing_tenure_owner,Adults living in an owned home,2008,not_available,,,,,,,,,,,Excluded: 2006-2009 lack mortgage/outright/rent-free categories.
+housing_tenure_owner,Adults living in an owned home,2009,not_available,,,,,,,,,,,Excluded: 2006-2009 lack mortgage/outright/rent-free categories.
+housing_tenure_owner,Adults living in an owned home,2010,not_available,,,,,,,,,,,Excluded: 2010-2011 reword ownership as bought and split out RDP/government/tribal/inherited categories.
+housing_tenure_owner,Adults living in an owned home,2011,not_available,,,,,,,,,,,Excluded: 2010-2011 reword ownership as bought and split out RDP/government/tribal/inherited categories.
+housing_tenure_owner,Adults living in an owned home,2012,mapped,column,Q103_,1|2,single,,exclude,6,,,,Combined mortgage + outright owner (codes 1 or 2); DK excluded
+housing_tenure_owner,Adults living in an owned home,2013,mapped,column,Q103_,1|2,single,,exclude,6,,,,Combined mortgage + outright owner (codes 1 or 2); DK excluded
+housing_tenure_owner,Adults living in an owned home,2014,mapped,column,Q103_,1|2,single,,exclude,6,,,,Combined mortgage + outright owner (codes 1 or 2); DK excluded
+housing_tenure_owner,Adults living in an owned home,2015,not_available,,,,,,,,,,,"Excluded: 2015 splits out RDP and extended-RDP codes (7-8), breaking comparability with 2012-2014 and 2016-2021."
+housing_tenure_owner,Adults living in an owned home,2016,mapped,column,A2a,1|2,single,,exclude,6,,,,Combined mortgage + outright owner (codes 1 or 2); DK excluded
+housing_tenure_owner,Adults living in an owned home,2017,mapped,column,A2a,1|2,single,,exclude,21,,,,Combined mortgage + outright owner (codes 1 or 2); DK excluded
+housing_tenure_owner,Adults living in an owned home,2018,mapped,column,A2a,1|2,single,,exclude,6,,,,Combined mortgage + outright owner (codes 1 or 2); DK excluded
+housing_tenure_owner,Adults living in an owned home,2019,mapped,column,M11,1|2,single,,exclude,99,,,,Combined mortgage + outright owner (codes 1 or 2); DK excluded
+housing_tenure_owner,Adults living in an owned home,2021,mapped,column,M11,1|2,single,,exclude,999,,,,Combined mortgage + outright owner (codes 1 or 2); DK excluded
+housing_owner_mortgage,Adults living in a mortgaged home,2006,not_available,,,,,,,,,,,Excluded: 2006-2009 lack mortgage/outright/rent-free categories.
+housing_owner_mortgage,Adults living in a mortgaged home,2007,not_available,,,,,,,,,,,Excluded: 2006-2009 lack mortgage/outright/rent-free categories.
+housing_owner_mortgage,Adults living in a mortgaged home,2008,not_available,,,,,,,,,,,Excluded: 2006-2009 lack mortgage/outright/rent-free categories.
+housing_owner_mortgage,Adults living in a mortgaged home,2009,not_available,,,,,,,,,,,Excluded: 2006-2009 lack mortgage/outright/rent-free categories.
+housing_owner_mortgage,Adults living in a mortgaged home,2010,not_available,,,,,,,,,,,Excluded: 2010-2011 reword ownership as bought and split out RDP/government/tribal/inherited categories.
+housing_owner_mortgage,Adults living in a mortgaged home,2011,not_available,,,,,,,,,,,Excluded: 2010-2011 reword ownership as bought and split out RDP/government/tribal/inherited categories.
+housing_owner_mortgage,Adults living in a mortgaged home,2012,mapped,column,Q103_,1,single,,exclude,6,,,,Code 1=Is paying off a bond or home loan; DK excluded
+housing_owner_mortgage,Adults living in a mortgaged home,2013,mapped,column,Q103_,1,single,,exclude,6,,,,Code 1=Is paying off a bond or home loan; DK excluded
+housing_owner_mortgage,Adults living in a mortgaged home,2014,mapped,column,Q103_,1,single,,exclude,6,,,,Code 1=Is paying off a bond or home loan; DK excluded
+housing_owner_mortgage,Adults living in a mortgaged home,2015,not_available,,,,,,,,,,,"Excluded: 2015 splits out RDP and extended-RDP codes (7-8), breaking comparability with 2012-2014 and 2016-2021."
+housing_owner_mortgage,Adults living in a mortgaged home,2016,mapped,column,A2a,1,single,,exclude,6,,,,Code 1=Is paying off a bond or home loan; DK excluded
+housing_owner_mortgage,Adults living in a mortgaged home,2017,mapped,column,A2a,1,single,,exclude,21,,,,Code 1=Is paying off a bond or home loan; DK excluded
+housing_owner_mortgage,Adults living in a mortgaged home,2018,mapped,column,A2a,1,single,,exclude,6,,,,Code 1=Is paying off a bond or home loan; DK excluded
+housing_owner_mortgage,Adults living in a mortgaged home,2019,mapped,column,M11,1,single,,exclude,99,,,,Code 1=Is paying off a bond or home loan; DK excluded
+housing_owner_mortgage,Adults living in a mortgaged home,2021,mapped,column,M11,1,single,,exclude,999,,,,Code 1=Is paying off a bond or home loan; DK excluded
+housing_owner_outright,Adults living in an outright-owned home,2006,not_available,,,,,,,,,,,Excluded: 2006-2009 lack mortgage/outright/rent-free categories.
+housing_owner_outright,Adults living in an outright-owned home,2007,not_available,,,,,,,,,,,Excluded: 2006-2009 lack mortgage/outright/rent-free categories.
+housing_owner_outright,Adults living in an outright-owned home,2008,not_available,,,,,,,,,,,Excluded: 2006-2009 lack mortgage/outright/rent-free categories.
+housing_owner_outright,Adults living in an outright-owned home,2009,not_available,,,,,,,,,,,Excluded: 2006-2009 lack mortgage/outright/rent-free categories.
+housing_owner_outright,Adults living in an outright-owned home,2010,not_available,,,,,,,,,,,Excluded: 2010-2011 reword ownership as bought and split out RDP/government/tribal/inherited categories.
+housing_owner_outright,Adults living in an outright-owned home,2011,not_available,,,,,,,,,,,Excluded: 2010-2011 reword ownership as bought and split out RDP/government/tribal/inherited categories.
+housing_owner_outright,Adults living in an outright-owned home,2012,mapped,column,Q103_,2,single,,exclude,6,,,,Code 2=Owns the home and is not paying off a bond or home loan; DK excluded
+housing_owner_outright,Adults living in an outright-owned home,2013,mapped,column,Q103_,2,single,,exclude,6,,,,Code 2=Owns the home and is not paying off a bond or home loan; DK excluded
+housing_owner_outright,Adults living in an outright-owned home,2014,mapped,column,Q103_,2,single,,exclude,6,,,,Code 2=Owns the home and is not paying off a bond or home loan; DK excluded
+housing_owner_outright,Adults living in an outright-owned home,2015,not_available,,,,,,,,,,,"Excluded: 2015 splits out RDP and extended-RDP codes (7-8), breaking comparability with 2012-2014 and 2016-2021."
+housing_owner_outright,Adults living in an outright-owned home,2016,mapped,column,A2a,2,single,,exclude,6,,,,Code 2=Owns the home and is not paying off a bond or home loan; DK excluded
+housing_owner_outright,Adults living in an outright-owned home,2017,mapped,column,A2a,2,single,,exclude,21,,,,Code 2=Owns the home and is not paying off a bond or home loan; DK excluded
+housing_owner_outright,Adults living in an outright-owned home,2018,mapped,column,A2a,2,single,,exclude,6,,,,Code 2=Owns the home and is not paying off a bond or home loan; DK excluded
+housing_owner_outright,Adults living in an outright-owned home,2019,mapped,column,M11,2,single,,exclude,99,,,,Code 2=Owns the home and is not paying off a bond or home loan; DK excluded
+housing_owner_outright,Adults living in an outright-owned home,2021,mapped,column,M11,2,single,,exclude,999,,,,Code 2=Owns the home and is not paying off a bond or home loan; DK excluded
+housing_tenure_renter,Adults living in a rented home,2006,not_available,,,,,,,,,,,Excluded: 2006-2009 lack mortgage/outright/rent-free categories.
+housing_tenure_renter,Adults living in a rented home,2007,not_available,,,,,,,,,,,Excluded: 2006-2009 lack mortgage/outright/rent-free categories.
+housing_tenure_renter,Adults living in a rented home,2008,not_available,,,,,,,,,,,Excluded: 2006-2009 lack mortgage/outright/rent-free categories.
+housing_tenure_renter,Adults living in a rented home,2009,not_available,,,,,,,,,,,Excluded: 2006-2009 lack mortgage/outright/rent-free categories.
+housing_tenure_renter,Adults living in a rented home,2010,not_available,,,,,,,,,,,Excluded: 2010-2011 reword ownership as bought and split out RDP/government/tribal/inherited categories.
+housing_tenure_renter,Adults living in a rented home,2011,not_available,,,,,,,,,,,Excluded: 2010-2011 reword ownership as bought and split out RDP/government/tribal/inherited categories.
+housing_tenure_renter,Adults living in a rented home,2012,mapped,column,Q103_,3,single,,exclude,6,,,,Code 3=Rents the home/house; DK excluded
+housing_tenure_renter,Adults living in a rented home,2013,mapped,column,Q103_,3,single,,exclude,6,,,,Code 3=Rents the home/house; DK excluded
+housing_tenure_renter,Adults living in a rented home,2014,mapped,column,Q103_,3,single,,exclude,6,,,,Code 3=Rents the home/house; DK excluded
+housing_tenure_renter,Adults living in a rented home,2015,not_available,,,,,,,,,,,"Excluded: 2015 splits out RDP and extended-RDP codes (7-8), breaking comparability with 2012-2014 and 2016-2021."
+housing_tenure_renter,Adults living in a rented home,2016,mapped,column,A2a,3,single,,exclude,6,,,,Code 3=Rents the home/house; DK excluded
+housing_tenure_renter,Adults living in a rented home,2017,mapped,column,A2a,3,single,,exclude,21,,,,Code 3=Rents the home/house; DK excluded
+housing_tenure_renter,Adults living in a rented home,2018,mapped,column,A2a,3,single,,exclude,6,,,,Code 3=Rents the home/house; DK excluded
+housing_tenure_renter,Adults living in a rented home,2019,mapped,column,M11,3,single,,exclude,99,,,,Code 3=Rents the home/house; DK excluded
+housing_tenure_renter,Adults living in a rented home,2021,mapped,column,M11,3,single,,exclude,999,,,,Code 3=Rents the home/house; DK excluded
+housing_tenure_rent_free,Adults living in a rent-free home,2006,not_available,,,,,,,,,,,Excluded: 2006-2009 lack mortgage/outright/rent-free categories.
+housing_tenure_rent_free,Adults living in a rent-free home,2007,not_available,,,,,,,,,,,Excluded: 2006-2009 lack mortgage/outright/rent-free categories.
+housing_tenure_rent_free,Adults living in a rent-free home,2008,not_available,,,,,,,,,,,Excluded: 2006-2009 lack mortgage/outright/rent-free categories.
+housing_tenure_rent_free,Adults living in a rent-free home,2009,not_available,,,,,,,,,,,Excluded: 2006-2009 lack mortgage/outright/rent-free categories.
+housing_tenure_rent_free,Adults living in a rent-free home,2010,not_available,,,,,,,,,,,Excluded: 2010-2011 reword ownership as bought and split out RDP/government/tribal/inherited categories.
+housing_tenure_rent_free,Adults living in a rent-free home,2011,not_available,,,,,,,,,,,Excluded: 2010-2011 reword ownership as bought and split out RDP/government/tribal/inherited categories.
+housing_tenure_rent_free,Adults living in a rent-free home,2012,mapped,column,Q103_,4,single,,exclude,6,,,,Code 4=Does not own and does not pay anything for the home; DK excluded
+housing_tenure_rent_free,Adults living in a rent-free home,2013,mapped,column,Q103_,4,single,,exclude,6,,,,Code 4=Does not own and does not pay anything for the home; DK excluded
+housing_tenure_rent_free,Adults living in a rent-free home,2014,mapped,column,Q103_,4,single,,exclude,6,,,,Code 4=Does not own and does not pay anything for the home; DK excluded
+housing_tenure_rent_free,Adults living in a rent-free home,2015,not_available,,,,,,,,,,,"Excluded: 2015 splits out RDP and extended-RDP codes (7-8), breaking comparability with 2012-2014 and 2016-2021."
+housing_tenure_rent_free,Adults living in a rent-free home,2016,mapped,column,A2a,4,single,,exclude,6,,,,Code 4=Does not own and does not pay anything for the home; DK excluded
+housing_tenure_rent_free,Adults living in a rent-free home,2017,mapped,column,A2a,4,single,,exclude,21,,,,Code 4=Does not own and does not pay anything for the home; DK excluded
+housing_tenure_rent_free,Adults living in a rent-free home,2018,mapped,column,A2a,4,single,,exclude,6,,,,Code 4=Does not own and does not pay anything for the home; DK excluded
+housing_tenure_rent_free,Adults living in a rent-free home,2019,mapped,column,M11,4,single,,exclude,99,,,,Code 4=Does not own and does not pay anything for the home; DK excluded
+housing_tenure_rent_free,Adults living in a rent-free home,2021,mapped,column,M11,4,single,,exclude,999,,,,Code 4=Does not own and does not pay anything for the home; DK excluded
+housing_tenure_other,Adults living in other tenure,2006,not_available,,,,,,,,,,,Excluded: 2006-2009 lack mortgage/outright/rent-free categories.
+housing_tenure_other,Adults living in other tenure,2007,not_available,,,,,,,,,,,Excluded: 2006-2009 lack mortgage/outright/rent-free categories.
+housing_tenure_other,Adults living in other tenure,2008,not_available,,,,,,,,,,,Excluded: 2006-2009 lack mortgage/outright/rent-free categories.
+housing_tenure_other,Adults living in other tenure,2009,not_available,,,,,,,,,,,Excluded: 2006-2009 lack mortgage/outright/rent-free categories.
+housing_tenure_other,Adults living in other tenure,2010,not_available,,,,,,,,,,,Excluded: 2010-2011 reword ownership as bought and split out RDP/government/tribal/inherited categories.
+housing_tenure_other,Adults living in other tenure,2011,not_available,,,,,,,,,,,Excluded: 2010-2011 reword ownership as bought and split out RDP/government/tribal/inherited categories.
+housing_tenure_other,Adults living in other tenure,2012,mapped,column,Q103_,5,single,,exclude,6,,,,"Other tenure (code 5 in 2012-2018, 96 in 2019, 996 in 2021); DK excluded"
+housing_tenure_other,Adults living in other tenure,2013,mapped,column,Q103_,5,single,,exclude,6,,,,"Other tenure (code 5 in 2012-2018, 96 in 2019, 996 in 2021); DK excluded"
+housing_tenure_other,Adults living in other tenure,2014,mapped,column,Q103_,5,single,,exclude,6,,,,"Other tenure (code 5 in 2012-2018, 96 in 2019, 996 in 2021); DK excluded"
+housing_tenure_other,Adults living in other tenure,2015,not_available,,,,,,,,,,,"Excluded: 2015 splits out RDP and extended-RDP codes (7-8), breaking comparability with 2012-2014 and 2016-2021."
+housing_tenure_other,Adults living in other tenure,2016,mapped,column,A2a,5,single,,exclude,6,,,,"Other tenure (code 5 in 2012-2018, 96 in 2019, 996 in 2021); DK excluded"
+housing_tenure_other,Adults living in other tenure,2017,mapped,column,A2a,5,single,,exclude,21,,,,"Other tenure (code 5 in 2012-2018, 96 in 2019, 996 in 2021); DK excluded"
+housing_tenure_other,Adults living in other tenure,2018,mapped,column,A2a,5,single,,exclude,6,,,,"Other tenure (code 5 in 2012-2018, 96 in 2019, 996 in 2021); DK excluded"
+housing_tenure_other,Adults living in other tenure,2019,mapped,column,M11,96,single,,exclude,99,,,,"Other tenure (code 5 in 2012-2018, 96 in 2019, 996 in 2021); DK excluded"
+housing_tenure_other,Adults living in other tenure,2021,mapped,column,M11,996,single,,exclude,999,,,,"Other tenure (code 5 in 2012-2018, 96 in 2019, 996 in 2021); DK excluded"
+life_insurance,Life insurance coverage,2006,mapped,column,Q67BC,3,single,,exclude,,,,,
+life_insurance,Life insurance coverage,2007,mapped,column,Q145_A,3,single,,exclude,,,,,
+life_insurance,Life insurance coverage,2008,mapped,column,Q149_M,3,single,,exclude,,,,,
+life_insurance,Life insurance coverage,2009,mapped,column,Q151_M,3,single,,exclude,,,,,
+life_insurance,Life insurance coverage,2010,mapped,column,Q151_M,3,single,,exclude,,,,,
+life_insurance,Life insurance coverage,2011,mapped,column,Q45_13,2,single,,exclude,,,,scale_break,
+life_insurance,Life insurance coverage,2012,mapped,column,Q207_L,3,single,,exclude,,,,,
+life_insurance,Life insurance coverage,2013,mapped,column,Q207_L,3,single,,exclude,,,,,
+life_insurance,Life insurance coverage,2014,mapped,column,Q207_L,3,single,,exclude,,,,,
+life_insurance,Life insurance coverage,2015,mapped,column,H1_12,3,single,,exclude,,,,,
+life_insurance,Life insurance coverage,2016,mapped,column,H1_12,3,single,,exclude,,,,,
+life_insurance,Life insurance coverage,2017,mapped,column,H1_12,3,single,,exclude,,,,,
+life_insurance,Life insurance coverage,2018,mapped,column,H1a_12,3,single,,exclude,,,,,
+life_insurance,Life insurance coverage,2019,mapped,column,H3a_13,3,single,,exclude,,,,,
+life_insurance,Life insurance coverage,2021,mapped,column,H3a_13,3,single,,exclude,,,,,Code 3=Have it in my name; code 4=Covered by somebody else excluded as in 2019
+mashonisa_borrowing,Borrowed from mashonisa or loan shark,2006,mapped,column,Q67Y,3,single,,exclude,,,,,
+mashonisa_borrowing,Borrowed from mashonisa or loan shark,2007,mapped,column,Q92_H,3,single,,exclude,,,,,
+mashonisa_borrowing,Borrowed from mashonisa or loan shark,2008,mapped,column,Q129_C,3,single,,exclude,,,,,
+mashonisa_borrowing,Borrowed from mashonisa or loan shark,2009,mapped,column,Q128_C,3,single,,exclude,,,,,
+mashonisa_borrowing,Borrowed from mashonisa or loan shark,2010,mapped,column,Q128_C,3,single,,exclude,,,,,
+mashonisa_borrowing,Borrowed from mashonisa or loan shark,2011,mapped,column,Q36_4,1,single,,exclude,,,,,"Codes 1=Yes, 2=No"
+mashonisa_borrowing,Borrowed from mashonisa or loan shark,2012,mapped,column,Q192_D,1,single,,exclude,,,,instrument_break,
+mashonisa_borrowing,Borrowed from mashonisa or loan shark,2013,mapped,column,Q192_D,1,single,,exclude,,,,,
+mashonisa_borrowing,Borrowed from mashonisa or loan shark,2014,mapped,column,Q192_D,1,single,,exclude,,,,,
+mashonisa_borrowing,Borrowed from mashonisa or loan shark,2015,mapped,column,G3_04,1,single,,exclude,,G1_5,1,,"Code 1=Yes, 2=No; G1_5=1 (None of these in borrowing screener) coded as 0"
+mashonisa_borrowing,Borrowed from mashonisa or loan shark,2016,mapped,column,G3_04,1,single,,exclude,,,,,"Code 1=Yes, 0=No"
+mashonisa_borrowing,Borrowed from mashonisa or loan shark,2017,mapped,column,G3_4,1,single,,exclude,,,,,"Code 1=Yes, 0=No"
+mashonisa_borrowing,Borrowed from mashonisa or loan shark,2018,mapped,column,G3_4,1,single,,exclude,,,,,"Code 1=Yes, 0=No"
+mashonisa_borrowing,Borrowed from mashonisa or loan shark,2019,mapped,column,G3_6,1,single,,exclude,,,,,"Code 1=Yes, 2=No"
+mashonisa_borrowing,Borrowed from mashonisa or loan shark,2021,mapped,column,G3_6,1,single,,exclude,,G2_6,1,routing_break,"Past 12 months; 1=Yes, 0=No; G2_6=1 (None of these) coded as 0; G2_7=1 (Dont know) excluded; G1/G2 debt autofill broadened G3 universe"
+retirement_product,"Has retirement annuity, provident, or pension fund",2006,mapped,column,Q67BJ;Q67BK;Q67BL,3,any,,exclude,,,,,
+retirement_product,"Has retirement annuity, provident, or pension fund",2007,mapped,column,Q155_A;Q155_B;Q155_C,3,any,,exclude,,,,,
+retirement_product,"Has retirement annuity, provident, or pension fund",2008,mapped,column,Q186_A;Q186_B;Q186_C,3,any,,exclude,,,,,
+retirement_product,"Has retirement annuity, provident, or pension fund",2009,mapped,column,Q193_A;Q193_B;Q193_C,3,any,,exclude,,,,,
+retirement_product,"Has retirement annuity, provident, or pension fund",2010,mapped,column,Q193_A;Q193_B;Q193_C,3,any,,exclude,,,,,"Codes 3=Have now, 4=Don't know"
+retirement_product,"Has retirement annuity, provident, or pension fund",2011,mapped,column,Q60_1;Q60_2;Q60_3,2,any,,exclude,,,,,Codes 2=Have now
+retirement_product,"Has retirement annuity, provident, or pension fund",2012,mapped,column,Q221_A;Q221_B;Q221_C,2,any,,exclude,,,,,
+retirement_product,"Has retirement annuity, provident, or pension fund",2013,mapped,column,Q221_A;Q221_B;Q221_C,2,any,,exclude,,,,,
+retirement_product,"Has retirement annuity, provident, or pension fund",2014,mapped,column,Q221_A;Q221_B;Q221_C,2,any,,exclude,,,,,
+retirement_product,"Has retirement annuity, provident, or pension fund",2015,not_available,,,,,,,,,,,Comparable retirement product block not mapped in 2015.
+retirement_product,"Has retirement annuity, provident, or pension fund",2016,mapped,column,J1_1;J1_2;J1_3,2,any,,exclude,,,,,"Codes 1=Do not have, 2=Have now"
+retirement_product,"Has retirement annuity, provident, or pension fund",2017,mapped,column,J1_1;J1_2;J1_3,2,any,,exclude,,,,,"Codes 1=Do not have, 2=Have now"
+retirement_product,"Has retirement annuity, provident, or pension fund",2018,mapped,column,J1_1;J1_2;J1_3,2,any,,exclude,,,,,"Codes 1=Do not have, 2=Have now"
+retirement_product,"Has retirement annuity, provident, or pension fund",2019,mapped,column,J1_1;J1_2;J1_3,2,any,,exclude,,,,,"Codes 1=Do not have, 2=Have now"
+retirement_product,"Has retirement annuity, provident, or pension fund",2021,mapped,column,J1_1;J1_2;J1_3,2,any,,exclude,,,,,Codes 1=Do not have; 2=Have now; 3=Don't know
+stokvel_membership,Membership of a stokvel,2006,mapped,column,Q67BT,3,single,,exclude,,,,,
+stokvel_membership,Membership of a stokvel,2007,mapped,column,Q162_F,3,single,,exclude,,,,,
+stokvel_membership,Membership of a stokvel,2008,mapped,column,Q193_G,3,single,,exclude,,,,,
+stokvel_membership,Membership of a stokvel,2009,mapped,column,Q202_I,3,single,,exclude,,,,,
+stokvel_membership,Membership of a stokvel,2010,mapped,column,Q202_I,3,single,,exclude,,,,,
+stokvel_membership,Membership of a stokvel,2011,mapped,column,Q65_15,2,single,,exclude,,,,,"Codes 1=Don't have, 2=Have now, 3=DK, 4=NA"
+stokvel_membership,Membership of a stokvel,2012,mapped,column,Q114_D,1,single,,exclude,,,,instrument_break,
+stokvel_membership,Membership of a stokvel,2013,mapped,column,Q114_D,1,single,,exclude,,,,,
+stokvel_membership,Membership of a stokvel,2014,mapped,column,Q114_D,1,single,,exclude,,,,,
+stokvel_membership,Membership of a stokvel,2015,mapped,column,A7_2,1,single,,exclude,,,,,
+stokvel_membership,Membership of a stokvel,2016,mapped,column,A7_4,1,single,,exclude,,,,,
+stokvel_membership,Membership of a stokvel,2017,mapped,column,A7_4,1,single,,exclude,,,,,
+stokvel_membership,Membership of a stokvel,2018,mapped,column,A7_4,1,single,,exclude,,,,,
+stokvel_membership,Membership of a stokvel,2019,mapped,column,C7_2,1,single,,exclude,,,,,
+stokvel_membership,Membership of a stokvel,2021,mapped,column,C7_2,1,single,,exclude,,,,,Code 1=Yes; 0=No; social-group membership as in 2019
+vehicle_finance_current,Current formal vehicle finance,2006,mapped,column,Q67AB,3,single,,exclude,,,,,Bank or dealer finance
+vehicle_finance_current,Current formal vehicle finance,2007,mapped,column,Q92_L,3,single,,exclude,,,,,Bank or dealer finance
+vehicle_finance_current,Current formal vehicle finance,2008,mapped,column,Q105_R,3,single,,exclude,,,,,Bank or dealer finance
+vehicle_finance_current,Current formal vehicle finance,2009,mapped,column,Q128_L,3,single,,exclude,,,,,Borrowing now from a bank or via a dealer
+vehicle_finance_current,Current formal vehicle finance,2010,mapped,column,Q128_L,3,single,,exclude,,,,,Borrowing now from a bank or via a dealer
+vehicle_finance_current,Current formal vehicle finance,2011,mapped,column,Q25_18,3,single,,exclude,,,,,Bank or dealer finance held now
+vehicle_finance_current,Current formal vehicle finance,2012,mapped,column,Q178_C,3,single,,exclude,,,,,Bank or dealer finance held now
+vehicle_finance_current,Current formal vehicle finance,2013,mapped,column,Q178_C,3,single,,exclude,,,,,Bank or dealer finance held now
+vehicle_finance_current,Current formal vehicle finance,2014,mapped,column,Q178_C,3,single,,exclude,,,,,Bank or dealer finance held now
+vehicle_finance_current,Current formal vehicle finance,2015,mapped,column,F7_3,3,single,,exclude,,,,,Bank or dealer finance held now
+vehicle_finance_current,Current formal vehicle finance,2016,mapped,column,F7_3,3,single,,exclude,,,,,Bank or dealer finance held now
+vehicle_finance_current,Current formal vehicle finance,2017,mapped,column,F7_3,3,single,,exclude,,,,,Bank or dealer finance held now
+vehicle_finance_current,Current formal vehicle finance,2018,mapped,column,F7_3,3,single,,exclude,,,,,Bank or dealer finance held now
+vehicle_finance_current,Current formal vehicle finance,2019,mapped,column,F7_03,3,single,,exclude,,,,,Bank or dealer finance held now
+vehicle_finance_current,Current formal vehicle finance,2021,mapped,column,F7_3,3,single,,exclude,,,,,Code 3=Have now; bank or dealer finance; no zero padding in 2021 field name

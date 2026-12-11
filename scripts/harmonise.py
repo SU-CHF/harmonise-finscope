@@ -113,10 +113,11 @@ def build_indicator(df: pd.DataFrame, row: pd.Series) -> pd.Series:
 
     columns = resolve_columns(df, row)
     codes = parse_codes(row["positive_codes"])
+    missing_codes = parse_codes(row.get("missing_codes", ""))
     aggregation = row.get("aggregation", "single")
-    missing_policy = row.get("missing_policy", "legacy")
+    missing_policy = row.get("missing_policy", "exclude")
     if pd.isna(missing_policy) or str(missing_policy).strip() == "":
-        missing_policy = "legacy"
+        missing_policy = "exclude"
 
     if missing_policy not in {"legacy", "exclude"}:
         raise ValueError(
@@ -124,6 +125,8 @@ def build_indicator(df: pd.DataFrame, row: pd.Series) -> pd.Series:
         )
 
     frame = df[columns]
+    if missing_codes:
+        frame = frame.mask(frame.isin(missing_codes))
 
     if aggregation == "single":
         if len(columns) != 1:
@@ -145,8 +148,25 @@ def build_indicator(df: pd.DataFrame, row: pd.Series) -> pd.Series:
         raise ValueError(f"Unsupported aggregation '{aggregation}' in mapping row:\n{row}")
 
     if missing_policy == "exclude":
-        nullable = series.astype("Int64")
-        return nullable.mask(frame.isna().all(axis=1))
+        all_missing = frame.isna().all(axis=1)
+        nullable = series.astype("Int64").mask(all_missing)
+
+        screen_field_raw = row.get("screen_field", "")
+        screen_field = "" if pd.isna(screen_field_raw) else str(screen_field_raw).strip()
+        screen_zero_codes = parse_codes(row.get("screen_zero_codes", ""))
+        if screen_field:
+            if screen_field not in df.columns:
+                raise KeyError(
+                    f"Missing screen_field '{screen_field}' in wave data for mapping row:\n{row}"
+                )
+            if not screen_zero_codes:
+                raise ValueError(
+                    f"screen_field '{screen_field}' requires non-empty screen_zero_codes in mapping row:\n{row}"
+                )
+            screened_out = all_missing & df[screen_field].isin(screen_zero_codes)
+            nullable = nullable.mask(screened_out, 0)
+
+        return nullable
 
     return series.astype(int)
 
@@ -422,6 +442,23 @@ def harmonise(
         print(f"Harmonising {year}…")
         df, metadata = load_finscope_data(year)
 
+        # Preserve 1-based raw Stata row positions before dropping completely empty rows
+        # (notably the 1,713 leading all-NA rows in FS_2015.dta).
+        raw_row_ids = pd.Series(np.arange(1, len(df) + 1), index=df.index, dtype="Int32")
+        probe_cols = df.columns[: min(20, df.shape[1])]
+        candidate_blank = df[probe_cols].isna().all(axis=1)
+        if candidate_blank.any():
+            all_blank = candidate_blank.copy()
+            all_blank.loc[candidate_blank] = df.loc[candidate_blank].isna().all(axis=1)
+            non_empty_mask = ~all_blank
+        else:
+            non_empty_mask = pd.Series(True, index=df.index)
+        n_dropped_blank = int((~non_empty_mask).sum())
+        if n_dropped_blank > 0:
+            print(f"  Dropped {n_dropped_blank:,} completely empty raw rows in {year}.")
+            df = df.loc[non_empty_mask]
+            raw_row_ids = raw_row_ids.loc[non_empty_mask]
+
         wave_info = weight_map.get(year, {})
         person_w_var = wave_info.get("person_weight_var", "")
         hh_w_var = wave_info.get("household_weight_var", "")
@@ -429,7 +466,7 @@ def harmonise(
 
         wave_frame: Dict[str, Any] = {
             "survey_year": pd.Series(year, index=df.index, dtype="Int32"),
-            "wave_row_id": pd.Series(np.arange(1, len(df) + 1), index=df.index, dtype="Int32"),
+            "wave_row_id": raw_row_ids,
         }
 
         if resp_id_var and resp_id_var in df.columns:
@@ -469,6 +506,7 @@ def harmonise(
             for _, r in year_mapping.iterrows()
         }
 
+        n_total = int(len(df))
         for indicator_id in indicator_ids:
             row_series = row_by_ind.get(indicator_id)
             if row_series is None or row_series["status"] != "mapped":
@@ -478,7 +516,12 @@ def harmonise(
             indicator_series = build_indicator(df, row_series)
             wave_frame[indicator_id] = indicator_series.astype("Int8")
 
-            unweighted_val = float(indicator_series.astype("float64").mean())
+            break_flag_raw = row_series.get("break_flag", "")
+            break_flag = "" if pd.isna(break_flag_raw) else str(break_flag_raw).strip()
+
+            numeric_indicator = indicator_series.astype("float64")
+            n_valid_unweighted = int(numeric_indicator.notna().sum())
+            unweighted_val = float(numeric_indicator.mean())
             long_records.append(
                 {
                     "year": year,
@@ -486,11 +529,17 @@ def harmonise(
                     "indicator_label": indicator_labels[indicator_id],
                     "value": unweighted_val,
                     "weighting": "unweighted",
+                    "n_valid": n_valid_unweighted,
+                    "n_total": n_total,
+                    "n_missing": n_total - n_valid_unweighted,
+                    "break_flag": break_flag,
                 }
             )
 
             if has_person_weights:
-                weighted_val = weighted_mean(indicator_series.astype("float64"), person_weights)
+                valid_weighted_mask = numeric_indicator.notna() & person_weights.notna()
+                n_valid_weighted = int(valid_weighted_mask.sum())
+                weighted_val = weighted_mean(numeric_indicator, person_weights)
                 long_records.append(
                     {
                         "year": year,
@@ -498,6 +547,10 @@ def harmonise(
                         "indicator_label": indicator_labels[indicator_id],
                         "value": weighted_val,
                         "weighting": "weighted",
+                        "n_valid": n_valid_weighted,
+                        "n_total": n_total,
+                        "n_missing": n_total - n_valid_weighted,
+                        "break_flag": break_flag,
                     }
                 )
                 year_record[indicator_id] = weighted_val

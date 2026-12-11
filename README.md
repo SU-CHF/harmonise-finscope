@@ -8,7 +8,7 @@ This repository is the **source of truth for cross-wave FinScope Consumer South 
 
 1. **Canonical public crosswalk (`mappings/`)** — machine-readable CSV lookup tables (`harmonised_questions.csv`, `harmonised_demographics.csv`, `year_weights.csv`) that any FinScope repository can pull directly.
 2. **Private respondent-level microdata (OneDrive)** — a pooled Parquet dataset (`$FINSCOPE_ROOT/harmonised/finscope_harmonised_respondents.parquet`) containing `survey_year`, `wave_row_id` (1-based raw row index for lossless joins back to `FS_{year}.dta`), `respondent_id`, `person_weight`, `household_weight`, harmonised core demographics (`age`, `gender`, `province`, `urban_rural`), and all harmonised indicators, accompanied by `harmonised_metadata.json` and `codebook.csv`. **Respondent microdata is never committed to this repository.**
-3. **Public wave-level series (`docs/`)** — weighted yearly aggregate indicators published via GitHub Pages (`docs/public_data/finscope_harmonised.csv` and `docs/assets/data/harmonised-summary.json`), computed directly from the same harmonised respondent frames.
+3. **Public wave-level series (`docs/`)** — weighted yearly aggregate indicators published via GitHub Pages (`docs/public_data/finscope_harmonised.csv`, `docs/public_data/finscope_harmonised_long.csv` with item response counts `n_valid`/`n_total` and structural break flags, and `docs/assets/data/harmonised-summary.json`), computed directly from the same harmonised respondent frames.
 
 ## Project layout
 
@@ -57,3 +57,7 @@ https://raw.githubusercontent.com/SU-CHF/harmonise-finscope/<ref>/mappings/harmo
 https://raw.githubusercontent.com/SU-CHF/harmonise-finscope/<ref>/mappings/harmonised_demographics.csv
 https://raw.githubusercontent.com/SU-CHF/harmonise-finscope/<ref>/mappings/year_weights.csv
 ```
+
+## Data source and terms of use
+
+All harmonised outputs are derived from the **FinScope Consumer South Africa** surveys by **FinMark Trust**. Anyone using these series or the internal harmonised microdata must acknowledge **FinMark Trust** and **FinScope** as the source of the data.

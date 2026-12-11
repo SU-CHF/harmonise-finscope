@@ -27,7 +27,11 @@ def mapping_row(**overrides):
         "positive_codes": "1",
         "aggregation": "single",
         "exclude_fields": "",
-        "missing_policy": "legacy",
+        "missing_policy": "exclude",
+        "missing_codes": "",
+        "screen_field": "",
+        "screen_zero_codes": "",
+        "break_flag": "",
     }
     values.update(overrides)
     return pd.Series(values)
@@ -36,7 +40,7 @@ def mapping_row(**overrides):
 class BuildIndicatorTests(unittest.TestCase):
     def test_legacy_policy_treats_missing_as_negative(self):
         frame = pd.DataFrame({"answer": [1, 2, None]})
-        result = build_indicator(frame, mapping_row())
+        result = build_indicator(frame, mapping_row(missing_policy="legacy"))
         self.assertEqual(result.tolist(), [1, 0, 0])
         self.assertEqual(str(result.dtype), "int64")
 
@@ -53,6 +57,30 @@ class BuildIndicatorTests(unittest.TestCase):
         result = build_indicator(frame, row)
         self.assertEqual(result.iloc[:2].tolist(), [1, 0])
         self.assertTrue(pd.isna(result.iloc[2]))
+
+    def test_missing_codes_are_excluded_before_evaluation(self):
+        frame = pd.DataFrame({"answer": [1, 2, 999, None]})
+        result = build_indicator(frame, mapping_row(missing_codes="999"))
+        self.assertEqual(result.iloc[:2].tolist(), [1, 0])
+        self.assertTrue(pd.isna(result.iloc[2]))
+        self.assertTrue(pd.isna(result.iloc[3]))
+
+    def test_structural_skip_screener_codes_screened_out_rows_as_zero(self):
+        frame = pd.DataFrame(
+            {
+                "answer": [1, 0, None, None],
+                "screener": [2, 2, 1, 2],
+            }
+        )
+        row = mapping_row(screen_field="screener", screen_zero_codes="1")
+        result = build_indicator(frame, row)
+        self.assertEqual(result.iloc[:3].tolist(), [1, 0, 0])
+        self.assertTrue(pd.isna(result.iloc[3]))
+
+    def test_missing_screen_field_raises_key_error(self):
+        frame = pd.DataFrame({"answer": [1, None]})
+        with self.assertRaises(KeyError):
+            build_indicator(frame, mapping_row(screen_field="absent", screen_zero_codes="1"))
 
     def test_not_available_status_returns_all_na(self):
         frame = pd.DataFrame({"answer": [1, 2, 3]})
@@ -152,11 +180,19 @@ class CrosswalkAndParquetExportTests(unittest.TestCase):
                 "aggregation",
                 "exclude_fields",
                 "missing_policy",
+                "missing_codes",
+                "screen_field",
+                "screen_zero_codes",
+                "break_flag",
                 "notes",
             }.issubset(questions.columns)
         )
         self.assertFalse(questions.duplicated(subset=["indicator_id", "year"]).any())
         self.assertTrue(set(questions["status"]).issubset({"mapped", "not_available"}))
+        mapped_policies = set(
+            questions.loc[questions["status"] == "mapped", "missing_policy"].dropna()
+        )
+        self.assertEqual(mapped_policies, {"exclude"})
 
         self.assertFalse(demographics.duplicated(subset=["variable_id", "year"]).any())
         self.assertEqual(
@@ -173,16 +209,18 @@ class CrosswalkAndParquetExportTests(unittest.TestCase):
         self.assertFalse(weights["year"].duplicated().any())
 
     def test_microdata_parquet_matches_public_wide_summary(self):
+        # First row is completely blank (mimicking FS_2015.dta leading empty rows)
+        # and must be dropped while preserving 1-based raw wave_row_id (2..5).
         frame = pd.DataFrame(
             {
-                "QID": [101.0, 102.0, 103.0, 104.0],
-                "BENCHWGT_PP": [1.0, 2.0, 3.0, 4.0],
-                "HH_WEIGHT16": [4.0, 3.0, 2.0, 1.0],
-                "Resp_Age": [20.0, 35.0, 50.0, None],
-                "Res_Gender": [2.0, 3.0, 3.0, 2.0],
-                "Province": [1.0, 7.0, 5.0, 2.0],
-                "Area_classification": ["1", "4", "6", "5"],
-                "F1": [1.0, 2.0, 1.0, None],
+                "QID": [None, 101.0, 102.0, 103.0, 104.0],
+                "BENCHWGT_PP": [None, 1.0, 2.0, 3.0, 4.0],
+                "HH_WEIGHT16": [None, 4.0, 3.0, 2.0, 1.0],
+                "Resp_Age": [None, 20.0, 35.0, 50.0, None],
+                "Res_Gender": [None, 2.0, 3.0, 3.0, 2.0],
+                "Province": [None, 1.0, 7.0, 5.0, 2.0],
+                "Area_classification": [None, "1", "4", "6", "5"],
+                "F1": [None, 1.0, 2.0, 1.0, None],
             }
         )
 
@@ -248,7 +286,7 @@ class CrosswalkAndParquetExportTests(unittest.TestCase):
 
             micro = pd.read_parquet(parquet_path)
             self.assertEqual(len(micro), 4)
-            self.assertEqual(micro["wave_row_id"].tolist(), [1, 2, 3, 4])
+            self.assertEqual(micro["wave_row_id"].tolist(), [2, 3, 4, 5])
             self.assertEqual(micro["respondent_id"].tolist(), ["101", "102", "103", "104"])
             self.assertEqual(micro["gender"].tolist(), ["Male", "Female", "Female", "Male"])
             self.assertEqual(
@@ -265,6 +303,13 @@ class CrosswalkAndParquetExportTests(unittest.TestCase):
                 micro["bank_account_own_name"].astype(float), micro["person_weight"]
             )
             self.assertAlmostEqual(recomputed, wide.loc[0, "bank_account_own_name"])
+
+            # Long summary carries item response counts (n_valid / n_total / n_missing)
+            long_df = pd.read_csv(long_path)
+            w_row = long_df.loc[long_df["weighting"] == "weighted"].iloc[0]
+            self.assertEqual(int(w_row["n_valid"]), 3)
+            self.assertEqual(int(w_row["n_total"]), 4)
+            self.assertEqual(int(w_row["n_missing"]), 1)
 
 
 if __name__ == "__main__":
