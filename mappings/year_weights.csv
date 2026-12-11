@@ -1,16 +1,17 @@
-year,weight_var,notes
-2006,Q600,
-2007,Q5006_,
-2008,Q5501_,
-2009,Q9003_,
-2010,Q9004_,
-2011,WEIGHT,
-2012,Q5000_,
-2013,Q5002_,
-2014,Q5002_,
-2015,Q5002_,
-2016,PP_BENCHWEIGHTx,
-2017,PP_BENCHWEIGHTx,
-2018,BENCHWGT_PP,
-2019,BENCHWGT_PP,
-2021,BENCHWGT_PP,
+year,person_weight_var,household_weight_var,respondent_id_var,notes
+2005,,,,Unweighted wave; excluded from harmonised weighted time series
+2006,Q600,,ID,16+ benchmark weight
+2007,Q5006_,,ID,StatsSA 2007 benchmark weight
+2008,Q5501_,,ID,2008 mid-year benchmark weight
+2009,Q9003_,,ID,StatsSA 2009 mid-year benchmark weight
+2010,Q9004_,,ID,StatsSA 2010 mid-year benchmark weight
+2011,WEIGHT,,ID,Ask Afrika 2011 mid-year benchmark weight
+2012,Q5000_,,ID,2011 mid-year benchmark weight
+2013,Q5002_,,ID,2013 mid-year benchmark weight
+2014,Q5002_,Q5001_,ID,2014 mid-year person weight and HH11 household weight
+2015,Q5002_,Q5001_,ID,2015 mid-year person weight and household weight
+2016,PP_BENCHWEIGHTx,HH_WEIGHT,ID,2016 mid-year person weight and household weight
+2017,PP_BENCHWEIGHTx,HH_WEIGHT,ID_Serial,2017 mid-year person weight and 16+ household weight
+2018,BENCHWGT_PP,HH_WEIGHT16,Respondent_Serial,2018 mid-year person weight and 16+ household weight; Respondent_Serial is unique across all rows (ID has duplicates)
+2019,BENCHWGT_PP,HH_WEIGHT16,ID,2019 mid-year person weight and 16+ household weight
+2021,BENCHWGT_PP,HH_WEIGHT16,QID,2021 mid-year person weight and 16+ household weight

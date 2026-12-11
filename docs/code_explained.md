@@ -2,81 +2,67 @@
 layout: default
 title: Code explained
 nav_order: 2
-description: "How the code produces the harmonised series."
+description: "How the crosswalk and harmonisation pipeline produce respondent microdata and public series."
 ---
 
 # Code explained
 
-## Mappings & outputs
+## Canonical crosswalk (`mappings/`)
 
-The harmonisation pipeline is based on two key spreadsheets that control how the measure each year is harmonised. 
+All cross-wave harmonisation rules live in three CSV lookup tables under `mappings/`. Any FinScope project—including [`template-project-FinScope`](https://github.com/SU-CHF/template-project-FinScope)—can pull these files directly from GitHub:
 
-### Key lookup tables
-#### `harmonised_questions.csv`
-- One row per `(indicator, year)` pair.
-- Columns describe the raw field(s) to extract, the comparison operator (e.g. match by prefix), the qualifying response values, and the label shown in outputs.
-- Designed for editing in Excel/LibreOffice; scripts accept the CSV as-is.
+- `mappings/harmonised_questions.csv` — one row per `(indicator_id, year)` with explicit `status` (`mapped` or `not_available`), source column/prefix specification, qualifying positive codes, aggregation (`single`, `any`, `all`), `missing_policy`, and notes.
+- `mappings/harmonised_demographics.csv` — one row per `(variable_id, year)` for core respondent demographics (`age`, `gender`, `province`, `urban_rural`), specifying `value_type` (`numeric`, `numeric_from_label`, or `categorical`), JSON `recode_map`, and `missing_codes`.
+- `mappings/year_weights.csv` — survey-wave metadata recording `person_weight_var`, `household_weight_var` (2014 onward), and `respondent_id_var`.
 
-#### `year_weights.csv`
-- Stores the survey-specific weight variable name for each wave.
-- Update this table whenever a new FinScope dataset uses a different weighting column.
+## Generated outputs
 
-### Directory overview
-- `mappings/` — CSV files that control question mappings, weight variables, and value recodes.
-- `scripts/` — Python entry points (`clean_year.py`, `harmonise.py`, `summarise.py`) that apply the mappings.
-- `outputs/` — Generated CSV/Parquet files containing cleaned and harmonised survey data.
-- `docs/` — Narrative notes, including this documentation site and `harmonisation_notes.md` for contextual decisions.
+### Private respondent-level microdata (CHF OneDrive only)
+Written to `$FINSCOPE_ROOT/harmonised/` (never committed to Git):
 
-### Generated datasets
-- `outputs/finscope_harmonised.csv` — Wide table with one row per respondent per year and harmonised indicator columns.
-- `outputs/finscope_harmonised_long.csv` — Long-format version useful for dashboarding or modelling (one row per indicator per respondent).
+- `finscope_harmonised_respondents.parquet` — pooled respondent-level dataset across harmonised waves, containing:
+  - Keys: `survey_year`, `wave_row_id` (1-based row position in `FS_{year}.dta` for exact 1:1 joins back to raw waves), and native `respondent_id`.
+  - Weights: `person_weight` and `household_weight` (nullable before 2014).
+  - Core demographics: `age`, `gender`, `province`, `urban_rural`.
+  - Harmonised binary indicators (`0` / `1` / `NA`).
+- `harmonised_metadata.json` — build timestamp, git commit SHA, wave row counts, and column inventory.
+- `codebook.csv` — data dictionary for every column in the Parquet file.
 
-### Extending the mappings
-1. Identify raw question codes and response values for the new indicator in each survey year.
-2. Append rows to `harmonised_questions.csv`, filling in the indicator name, field type, and qualifying values.
-3. Document any judgement calls in `docs/harmonisation_notes.md` so future contributors understand the rationale.
+### Public wave-level aggregates (GitHub & docs site)
+Derived directly from the same respondent-level frames so public series and private microdata stay in lockstep:
 
+- `docs/public_data/finscope_harmonised.csv` (copied from `outputs/finscope_harmonised.csv`) — wide table with one row per survey year and weighted shares for each harmonised indicator.
+- `outputs/finscope_harmonised_long.csv` — long-format wave summary with both weighted and unweighted yearly shares.
+- `docs/assets/data/harmonised-summary.json` — JSON powering the interactive chart on the homepage.
 
-## Run the harmonisation on your own computer
+## Directory overview
 
-Follow these steps to prepare a local environment capable of harmonising FinScope survey data.
+- `mappings/` — canonical public crosswalk CSVs.
+- `scripts/` — Python pipeline (`harmonise.py`, `build_homepage_summary.py`, `summary_table.py`).
+- `docs/` — Jekyll documentation site, harmonisation notes, and public aggregate data.
+- `tests/` — unit tests verifying crosswalk integrity, demographic recoding, and microdata/summary consistency.
+
+For raw-wave inspection, committed Stata codebooks (`FS_2005`–`FS_2021`), and reviewed questionnaire Markdown, see [`template-project-FinScope`](https://github.com/SU-CHF/template-project-FinScope).
+
+## Running the pipeline locally
 
 ### Prerequisites
-- Python 3.10 or newer with `pip`
-- Core libraries: `pandas`, `numpy`, `pyreadstat`, `python-dotenv`
-- Access to the FinScope Consumer South Africa survey extracts (`FS_{year}.dta`)
+- Python 3.10+ with `pandas`, `numpy`, `pyreadstat`, `pyarrow`, and `python-dotenv` (`pip install -r requirements.txt`).
+- Access to the FinScope Consumer South Africa survey extracts (`FS_{year}.dta`) on CHF OneDrive.
 
 ### Configure data access
-1. Identify the directory that stores your FinScope `.dta` files. The loaders expect them under `finscope/dta/FS_{year}.dta`.
-2. Create a `.env` file in the project root (or set the variable globally) that points to this location:
-
-   ```bash
-   echo "DATA_PATH=/path/to/shared/data" >> .env
-   ```
-
-3. Confirm the environment variable resolves correctly:
-
-   ```bash
-   source .env
-   echo $DATA_PATH
-   ```
-
-The scripts use `DATA_PATH` to locate raw surveys without hard-coding shared drive paths.
-
-### Run the harmonisation
-- **Make (recommended):** Run `make harmonise` to produce the harmonised series.
-
-This command:
-- Reads the mappings and weight configuration (`mappings/year_weights.csv`)
-- Loads each survey wave from `DATA_PATH`
-- Produces both wide (`finscope_harmonised.csv`) and long (`finscope_harmonised_long.csv`) outputs under `outputs/`
-- Regenerates the homepage summary JSON used by the documentation chart
-
-### Inspect the result
+Copy `.env.example` to `.env` and set `FINSCOPE_ROOT` to the folder containing `dta/`, `sav/`, `excel/`, and `questionnaires/`:
 
 ```bash
-make summary
+cp .env.example .env
+# Edit .env:
+# FINSCOPE_ROOT=/absolute/path/to/OneDrive/data/finscope
 ```
 
-The summary target refreshes descriptive tables (weighted shares by year) to spot-test your indicators.
+### Run harmonisation and tests
 
+```bash
+make harmonise   # Exports OneDrive Parquet + refreshes public CSV/JSON
+make test        # Runs unit test suite
+make summary     # Prints wave-level weighted shares
+```

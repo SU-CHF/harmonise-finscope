@@ -1,0 +1,5 @@
+pandas>=2.0
+numpy>=1.24
+pyreadstat>=1.2
+pyarrow>=14.0
+python-dotenv>=1.0

@@ -1,91 +1,62 @@
 import os
-from dotenv import load_dotenv 
+from pathlib import Path
+
 import pyreadstat
-from pathlib import Path 
+from dotenv import load_dotenv
 
 load_dotenv()
 
-def get_finscope_path(year):
-    """
-    Constructs the path to FinScope data for a specific year,
-    using a relative path structure that works across different computers
-    with the same SharePoint sync structure.
-    
-    Args:
-        year (int): The year of the FinScope data (e.g., 2003, 2004, etc.)
-        
-    Returns:
-        Path: Path object pointing to the Stata data file
-    """
-    # Get the base path for FinScope data from the environment variable
-    base_path = Path(os.getenv("DATA_PATH"))
-    if not base_path:
-        raise ValueError("DATA_PATH environment variable is not set.")
 
-    # Construct the file path for the specific year
-    file_path = base_path / "finscope" / "dta" / f"FS_{year}.dta"
-    
-    return file_path
+def get_finscope_root() -> Path:
+    """Return the root directory containing FinScope raw data and outputs.
 
-def load_finscope_data(year):
+    Expects FINSCOPE_ROOT to point to the folder containing dta/, sav/,
+    excel/, questionnaires/, and harmonised/.
     """
-    Loads FinScope data for a specific year using pyreadstat to extract metadata.
-    
-    Args:
-        year (int): The year of the FinScope data (e.g., 2003, 2004, etc.)
-        
-    Returns:
-        tuple:  (DataFrame, metadata) where DataFrame contains the data and 
-                metadata is a pyreadstat metadata object with variable labels,
-                value labels, etc.
-        
-    Raises:
-        FileNotFoundError: If the data file for the specified year doesn't exist
+    raw = os.getenv("FINSCOPE_ROOT")
+    if not raw or not raw.strip():
+        raise ValueError(
+            "FINSCOPE_ROOT environment variable is not set. "
+            "Copy .env.example to .env and set FINSCOPE_ROOT."
+        )
+    return Path(raw.strip().strip('"').strip("'")).expanduser()
+
+
+def get_harmonised_dir() -> Path:
+    """Return the private directory for harmonised respondent microdata.
+
+    Uses FINSCOPE_HARMONISED_ROOT if set (useful when FINSCOPE_ROOT is a
+    read-only SharePoint sync and exports are staged before upload);
+    otherwise defaults to FINSCOPE_ROOT/harmonised.
     """
+    override = os.getenv("FINSCOPE_HARMONISED_ROOT")
+    if override and override.strip():
+        return Path(override.strip().strip('"').strip("'")).expanduser()
+    return get_finscope_root() / "harmonised"
+
+
+def get_finscope_path(year: int) -> Path:
+    """Construct the path to the canonical FinScope Stata file for a survey year."""
+    return get_finscope_root() / "dta" / f"FS_{int(year)}.dta"
+
+
+def load_finscope_data(year: int, usecols=None):
+    """Load FinScope Stata data and metadata for a specific survey year."""
     file_path = get_finscope_path(year)
-    
     if not file_path.exists():
         raise FileNotFoundError(f"FinScope data file for {year} not found at: {file_path}")
-    
-    try:
-        # Load the Stata file with pyreadstat to get both data and metadata
-        data, metadata = pyreadstat.read_dta(str(file_path))
-        print(f"Successfully loaded FinScope {year} data: {len(data)} rows")
-        
-        return data, metadata
-    except Exception as e:
-        print(f"Error loading FinScope {year} data: {str(e)}")
-        raise
+
+    data, metadata = pyreadstat.read_dta(str(file_path), usecols=usecols)
+    print(f"Successfully loaded FinScope {year} data: {len(data)} rows")
+    return data, metadata
 
 
-def load_finscope_sav(year):
-    """
-    Loads FinScope data for a specific year from a .sav (SPSS) file using pyreadstat.
-
-    Args:
-        year (int): The year of the FinScope data (e.g., 2003, 2004, etc.)
-
-    Returns:
-        tuple: (DataFrame, metadata) where DataFrame contains the data and
-               metadata is a pyreadstat metadata object with variable labels,
-               value labels, etc.
-
-    Raises:
-        FileNotFoundError: If the .sav data file for the specified year doesn't exist
-    """
-    base_path = Path(os.getenv("DATA_PATH"))
-    if not base_path:
-        raise ValueError("DATA_PATH environment variable is not set.")
-
-    file_path = base_path / "finscope" / "sav" / f"FS_{year}.sav"
-
+def load_finscope_sav(year: int, usecols=None):
+    """Load FinScope SPSS (.sav) data and metadata for a specific survey year."""
+    file_path = get_finscope_root() / "sav" / f"FS_{int(year)}.sav"
     if not file_path.exists():
         raise FileNotFoundError(f"FinScope .sav data file for {year} not found at: {file_path}")
 
-    try:
-        data, metadata = pyreadstat.read_sav(str(file_path))
-        print(f"Successfully loaded FinScope {year} .sav data: {len(data)} rows")
-        return data, metadata
-    except Exception as e:
-        print(f"Error loading FinScope {year} .sav data: {str(e)}")
-        raise
+    data, metadata = pyreadstat.read_sav(str(file_path), usecols=usecols)
+    print(f"Successfully loaded FinScope {year} .sav data: {len(data)} rows")
+    return data, metadata

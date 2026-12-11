@@ -1,0 +1,61 @@
+variable_id,variable_label,year,status,field,value_type,recode_map,missing_codes,notes
+age,Age of respondent in years,2006,mapped,Q2001,numeric,,99,Code 99=Refused treated as missing
+age,Age of respondent in years,2007,mapped,Q2001_,numeric,,99,Code 99=Refused treated as missing
+age,Age of respondent in years,2008,mapped,Q2001_,numeric,,99,Code 99=Refused treated as missing
+age,Age of respondent in years,2009,mapped,Q2001_,numeric,,99,Code 99=Refused treated as missing
+age,Age of respondent in years,2010,mapped,Q2001_,numeric,,,Actual age; refusals stored as native missing
+age,Age of respondent in years,2011,mapped,Q114_1,numeric,,,Actual age; refusals stored as native missing
+age,Age of respondent in years,2012,mapped,Q2001_,numeric,,99,Code 99=Refused treated as missing
+age,Age of respondent in years,2013,mapped,Q22_,numeric,,99,Code 99=Refused treated as missing
+age,Age of respondent in years,2014,mapped,Q1999_,numeric,,99,Code 99=Refused treated as missing
+age,Age of respondent in years,2015,not_available,,numeric,,,Respondent age is not present in FS_2015.dta
+age,Age of respondent in years,2016,mapped,Age_Actual,numeric_from_label,,,Raw codes 1-75 are Stata value-label indices mapping to actual ages 16-96
+age,Age of respondent in years,2017,mapped,Age_Actual,numeric,,,Actual age in years
+age,Age of respondent in years,2018,mapped,Resp_Age,numeric,,,Actual age in years
+age,Age of respondent in years,2019,mapped,Resp_Age,numeric,,,Actual age in years
+age,Age of respondent in years,2021,mapped,Resp_Age,numeric,,,Actual age in years
+gender,Gender of respondent,2006,mapped,Q228,categorical,"{""1"":""Male"",""2"":""Female""}",,1=Male; 2=Female
+gender,Gender of respondent,2007,mapped,Q3512_,categorical,"{""1"":""Male"",""2"":""Female""}",,1=Male; 2=Female
+gender,Gender of respondent,2008,mapped,Q2003_,categorical,"{""1"":""Male"",""2"":""Female""}",,1=Male; 2=Female
+gender,Gender of respondent,2009,mapped,Q2003_,categorical,"{""1"":""Male"",""2"":""Female""}",,1=Male; 2=Female
+gender,Gender of respondent,2010,mapped,Q2003_,categorical,"{""1"":""Male"",""2"":""Female""}",,1=Male; 2=Female
+gender,Gender of respondent,2011,mapped,Q116_,categorical,"{""1"":""Male"",""2"":""Female""}",,1=Male; 2=Female
+gender,Gender of respondent,2012,mapped,Q2002_,categorical,"{""1"":""Female"",""2"":""Male""}",,Reversed coding: 1=Female; 2=Male
+gender,Gender of respondent,2013,mapped,Q24_,categorical,"{""1"":""Female"",""2"":""Male""}",,Reversed coding: 1=Female; 2=Male
+gender,Gender of respondent,2014,mapped,Q2002_,categorical,"{""1"":""Female"",""2"":""Male""}",,Reversed coding: 1=Female; 2=Male
+gender,Gender of respondent,2015,not_available,,categorical,,,Respondent gender is not present in FS_2015.dta
+gender,Gender of respondent,2016,mapped,Gender,categorical,"{""1"":""Male"",""2"":""Female""}",,1=Male; 2=Female
+gender,Gender of respondent,2017,mapped,Gender,categorical,"{""1"":""Male"",""2"":""Female""}",,1=Male; 2=Female
+gender,Gender of respondent,2018,mapped,Resp_Gender,categorical,"{""1"":""Male"",""2"":""Female""}",,1=Male; 2=Female
+gender,Gender of respondent,2019,mapped,Resp_Gender,categorical,"{""1"":""Male"",""2"":""Female""}",,1=Male; 2=Female
+gender,Gender of respondent,2021,mapped,Res_Gender,categorical,"{""2"":""Male"",""3"":""Female""}",,Shifted coding in 2021: 2=Male; 3=Female
+province,Province of residence,2006,mapped,Q19,categorical,"{""1"":""Western Cape"",""2"":""Eastern Cape"",""3"":""Northern Cape"",""4"":""Free State"",""5"":""KwaZulu-Natal"",""6"":""North West"",""7"":""Gauteng"",""8"":""Mpumalanga"",""9"":""Limpopo""}",,StatsSA province code order
+province,Province of residence,2007,mapped,Q19_,categorical,"{""1"":""Western Cape"",""2"":""Eastern Cape"",""3"":""Northern Cape"",""4"":""Free State"",""5"":""KwaZulu-Natal"",""6"":""North West"",""7"":""Gauteng"",""8"":""Mpumalanga"",""9"":""Limpopo""}",,StatsSA province code order
+province,Province of residence,2008,mapped,Q19_,categorical,"{""1"":""Western Cape"",""2"":""Eastern Cape"",""3"":""Northern Cape"",""4"":""Free State"",""5"":""KwaZulu-Natal"",""6"":""North West"",""7"":""Gauteng"",""8"":""Mpumalanga"",""9"":""Limpopo""}",,StatsSA province code order
+province,Province of residence,2009,mapped,Q19_,categorical,"{""1"":""Western Cape"",""2"":""Eastern Cape"",""3"":""Northern Cape"",""4"":""Free State"",""5"":""KwaZulu-Natal"",""6"":""North West"",""7"":""Gauteng"",""8"":""Mpumalanga"",""9"":""Limpopo""}",,StatsSA province code order
+province,Province of residence,2010,mapped,Q19_,categorical,"{""1"":""Western Cape"",""2"":""Eastern Cape"",""3"":""Northern Cape"",""4"":""Free State"",""5"":""KwaZulu-Natal"",""6"":""North West"",""7"":""Gauteng"",""8"":""Mpumalanga"",""9"":""Limpopo""}",,StatsSA province code order
+province,Province of residence,2011,mapped,Q120_,categorical,"{""1"":""Western Cape"",""2"":""Eastern Cape"",""3"":""Northern Cape"",""4"":""Free State"",""5"":""KwaZulu-Natal"",""6"":""North West"",""7"":""Gauteng"",""8"":""Mpumalanga"",""9"":""Limpopo""}",,StatsSA province code order
+province,Province of residence,2012,mapped,Q19_,categorical,"{""1"":""Western Cape"",""2"":""Eastern Cape"",""3"":""Northern Cape"",""4"":""Free State"",""5"":""KwaZulu-Natal"",""6"":""North West"",""7"":""Gauteng"",""8"":""Mpumalanga"",""9"":""Limpopo""}",,StatsSA province code order
+province,Province of residence,2013,mapped,Q19_,categorical,"{""1"":""Western Cape"",""2"":""Eastern Cape"",""3"":""Northern Cape"",""4"":""Free State"",""5"":""KwaZulu-Natal"",""6"":""North West"",""7"":""Gauteng"",""8"":""Mpumalanga"",""9"":""Limpopo""}",,StatsSA province code order
+province,Province of residence,2014,mapped,Q19_,categorical,"{""1"":""Western Cape"",""2"":""Eastern Cape"",""3"":""Northern Cape"",""4"":""Free State"",""5"":""KwaZulu-Natal"",""6"":""North West"",""7"":""Gauteng"",""8"":""Mpumalanga"",""9"":""Limpopo""}",,StatsSA province code order
+province,Province of residence,2015,mapped,Q19_,categorical,"{""1"":""Eastern Cape"",""2"":""Free State"",""3"":""Gauteng"",""4"":""KwaZulu-Natal"",""5"":""Limpopo"",""6"":""Mpumalanga"",""7"":""North West"",""8"":""Northern Cape"",""9"":""Western Cape""}",,Alphabetical province code order
+province,Province of residence,2016,mapped,Province,categorical,"{""1"":""Eastern Cape"",""2"":""Free State"",""3"":""Gauteng"",""4"":""KwaZulu-Natal"",""5"":""Limpopo"",""6"":""Mpumalanga"",""7"":""North West"",""8"":""Northern Cape"",""9"":""Western Cape""}",,Alphabetical province code order
+province,Province of residence,2017,mapped,Province,categorical,"{""1"":""Eastern Cape"",""2"":""Free State"",""3"":""Gauteng"",""4"":""KwaZulu-Natal"",""5"":""Limpopo"",""6"":""Mpumalanga"",""7"":""North West"",""8"":""Northern Cape"",""9"":""Western Cape""}",,Alphabetical province code order
+province,Province of residence,2018,mapped,Province,categorical,"{""1"":""Eastern Cape"",""2"":""Free State"",""3"":""Gauteng"",""4"":""KwaZulu-Natal"",""5"":""Limpopo"",""6"":""Mpumalanga"",""7"":""North West"",""8"":""Northern Cape"",""9"":""Western Cape""}",,Alphabetical province code order
+province,Province of residence,2019,mapped,Province,categorical,"{""1"":""Eastern Cape"",""2"":""Free State"",""3"":""Gauteng"",""4"":""KwaZulu-Natal"",""5"":""Limpopo"",""6"":""Mpumalanga"",""7"":""North West"",""8"":""Northern Cape"",""9"":""Western Cape""}",,Alphabetical province code order
+province,Province of residence,2021,mapped,Province,categorical,"{""1"":""Western Cape"",""2"":""Eastern Cape"",""3"":""Northern Cape"",""4"":""Free State"",""5"":""KwaZulu-Natal"",""6"":""North West"",""7"":""Gauteng"",""8"":""Mpumalanga"",""9"":""Limpopo""}",,StatsSA province code order
+urban_rural,Urban or rural residence (StatsSA GeoType),2006,mapped,Q431,categorical,"{""1"":""Urban"",""2"":""Urban"",""3"":""Rural"",""4"":""Rural""}",,1=Urban Formal; 2=Urban Informal; 3=Tribal Land; 4=Rural Formal
+urban_rural,Urban or rural residence (StatsSA GeoType),2007,mapped,Q2002_,categorical,"{""1"":""Urban"",""2"":""Urban"",""3"":""Rural"",""4"":""Rural""}",,1=Urban Formal; 2=Urban Informal; 3=Tribal Land; 4=Rural Formal
+urban_rural,Urban or rural residence (StatsSA GeoType),2008,mapped,Q2002_,categorical,"{""1"":""Urban"",""2"":""Urban"",""3"":""Rural"",""4"":""Rural""}",,1=Urban Formal; 2=Urban Informal; 3=Tribal Land; 4=Rural Formal
+urban_rural,Urban or rural residence (StatsSA GeoType),2009,mapped,Q1907_,categorical,"{""1"":""Urban"",""2"":""Urban"",""3"":""Rural"",""4"":""Rural""}",,1=Urban Formal; 2=Urban Informal; 3=Tribal Land; 4=Rural Formal
+urban_rural,Urban or rural residence (StatsSA GeoType),2010,mapped,Q1907_,categorical,"{""1"":""Urban"",""2"":""Urban"",""3"":""Rural"",""4"":""Rural""}",,1=Urban Formal; 2=Urban Informal; 3=Tribal Land; 4=Rural Formal
+urban_rural,Urban or rural residence (StatsSA GeoType),2011,mapped,GEOTYPE,categorical,"{""1"":""Urban"",""2"":""Urban"",""3"":""Rural"",""4"":""Rural""}",,1=Urban Formal; 2=Urban Informal; 3=Tribal Area; 4=Rural Formal
+urban_rural,Urban or rural residence (StatsSA GeoType),2012,mapped,Q3255_,categorical,"{""1"":""Rural"",""2"":""Urban"",""3"":""Rural"",""4"":""Urban""}",,1=Rural Formal; 2=Urban Formal; 3=Tribal; 4=Urban Informal
+urban_rural,Urban or rural residence (StatsSA GeoType),2013,mapped,Q21_,categorical,"{""1"":""Rural"",""2"":""Urban"",""3"":""Rural"",""4"":""Urban""}",,1=Rural; 2=Urban Formal; 3=Tribal; 4=Urban Informal
+urban_rural,Urban or rural residence (StatsSA GeoType),2014,mapped,Q3255_,categorical,"{""1"":""Urban"",""2"":""Rural"",""3"":""Rural""}",,1=Urban; 2=Farms; 3=Traditional
+urban_rural,Urban or rural residence (StatsSA GeoType),2015,mapped,Q3255_,categorical,"{""1"":""Urban"",""2"":""Rural"",""3"":""Rural""}",,1=Urban; 2=Traditional; 3=Farms
+urban_rural,Urban or rural residence (StatsSA GeoType),2016,mapped,Location_1,categorical,"{""1"":""Urban"",""2"":""Rural"",""3"":""Rural""}",,1=Urban; 2=Farms; 3=Traditional
+urban_rural,Urban or rural residence (StatsSA GeoType),2017,mapped,Location_1,categorical,"{""1"":""Urban"",""2"":""Rural"",""3"":""Rural""}",,1=Urban; 2=Farms; 3=Traditional
+urban_rural,Urban or rural residence (StatsSA GeoType),2018,mapped,Location_1,categorical,"{""1"":""Rural"",""2"":""Rural"",""3"":""Urban""}",,1=Farms; 2=Traditional; 3=Urban
+urban_rural,Urban or rural residence (StatsSA GeoType),2019,mapped,EA_GTI_GType3,categorical,"{""1"":""Urban"",""2"":""Urban"",""3"":""Rural""}",,1=Metro urban; 2=Non-metro Urban; 3=Farms and Traditional
+urban_rural,Urban or rural residence (StatsSA GeoType),2021,mapped,Area_classification,categorical,"{""1"":""Urban"",""2"":""Rural"",""3"":""Rural"",""4"":""Urban"",""5"":""Rural"",""6"":""Rural""}",,1=Metro Urban; 2=Metro Farms; 3=Metro Traditional; 4=Non-Metro Urban; 5=Non-Metro Farms; 6=Non-Metro Traditional (verified from FS_2021.sav)
