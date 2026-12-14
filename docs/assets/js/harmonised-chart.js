@@ -26,8 +26,13 @@
   let chartInstance;
   let harmonisedSeries = [];
   let indicatorLabels = {};
+  let breakFlags = {};
 
   const labelForIndicator = key => indicatorLabels[key] || key.replace(/_/g, " ");
+  const breakForPoint = (key, year) => {
+    const byYear = breakFlags[key];
+    return byYear ? byYear[String(year)] || null : null;
+  };
 
   const setStatusMessage = message => {
     if (!statusMessage) {
@@ -63,14 +68,45 @@
 
   const buildDatasets = selectedMeasures => {
     return selectedMeasures.map((key, idx) => {
+      const color = defaultColours[idx % defaultColours.length];
+      const pointStyles = harmonisedSeries.map(row =>
+        breakForPoint(key, row.year) ? "rectRot" : "circle"
+      );
+      const pointRadii = harmonisedSeries.map(row =>
+        breakForPoint(key, row.year) ? 5.5 : 3
+      );
+      const pointHoverRadii = harmonisedSeries.map(row =>
+        breakForPoint(key, row.year) ? 7 : 4.5
+      );
+      const pointBackgroundColors = harmonisedSeries.map(row =>
+        breakForPoint(key, row.year) ? "#ffffff" : color
+      );
+      const pointBorderWidths = harmonisedSeries.map(row =>
+        breakForPoint(key, row.year) ? 2 : 1
+      );
+
       return {
+        indicatorKey: key,
         label: labelForIndicator(key),
         data: harmonisedSeries.map(row => row[key]),
-        borderColor: defaultColours[idx % defaultColours.length],
-        backgroundColor: defaultColours[idx % defaultColours.length],
+        borderColor: color,
+        backgroundColor: color,
         borderWidth: 2,
-        pointRadius: 3,
-        pointHoverRadius: 4,
+        pointStyle: pointStyles,
+        pointRadius: pointRadii,
+        pointHoverRadius: pointHoverRadii,
+        pointBackgroundColor: pointBackgroundColors,
+        pointBorderColor: color,
+        pointBorderWidth: pointBorderWidths,
+        segment: {
+          borderDash: ctx => {
+            const targetRow = harmonisedSeries[ctx.p1DataIndex];
+            if (!targetRow) {
+              return undefined;
+            }
+            return breakForPoint(key, targetRow.year) ? [5, 5] : undefined;
+          }
+        },
         tension: 0.3
       };
     });
@@ -121,6 +157,19 @@
               label: context => {
                 const { dataset, parsed } = context;
                 return `${dataset.label}: ${parsed.y}%`;
+              },
+              afterLabel: context => {
+                const { dataset, dataIndex } = context;
+                const row = harmonisedSeries[dataIndex];
+                if (!row || !dataset.indicatorKey) {
+                  return "";
+                }
+                const info = breakForPoint(dataset.indicatorKey, row.year);
+                if (!info) {
+                  return "";
+                }
+                const title = info.label || info.flag;
+                return info.note ? `  Break (${title}): ${info.note}` : `  Break: ${title}`;
               }
             }
           }
@@ -183,11 +232,16 @@
       if (Array.isArray(payload)) {
         harmonisedSeries = payload;
         indicatorLabels = {};
+        breakFlags = {};
       } else {
         harmonisedSeries = Array.isArray(payload.series) ? payload.series : [];
         indicatorLabels =
           payload.indicator_labels && typeof payload.indicator_labels === "object"
             ? payload.indicator_labels
+            : {};
+        breakFlags =
+          payload.break_flags && typeof payload.break_flags === "object"
+            ? payload.break_flags
             : {};
       }
 

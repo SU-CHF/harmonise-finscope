@@ -18,7 +18,10 @@ class Harmonise2021Tests(unittest.TestCase):
         mapped_2019 = set(
             mapping.loc[mapping.year.eq(2019) & mapping.status.eq("mapped"), "indicator_id"]
         )
-        self.assertEqual(mapped_2021, mapped_2019)
+        # household_vehicle_ownership is excluded in 2019 due to the upstream FS_2019 LSM column shift.
+        self.assertEqual(mapped_2021 - {"household_vehicle_ownership"}, mapped_2019)
+        self.assertIn("household_vehicle_ownership", mapped_2021)
+        self.assertNotIn("household_vehicle_ownership", mapped_2019)
         self.assertNotIn("food_insecurity_often", mapped_2021)
         food_row = wave_mapping.loc[wave_mapping.indicator_id.eq("food_insecurity_often")]
         self.assertEqual(food_row["status"].tolist(), ["not_available"])
@@ -59,12 +62,15 @@ class Harmonise2021Tests(unittest.TestCase):
                 "J1_3": [1, 1, 1, 3, 2, None],
                 "C7_2": [0, 1, 0, 0, 0, None],
                 "M11": [1, 2, 3, 4, 999, 996],
+                "M8A_7": [1, 2, 1, 2, 2, None],
+                "H1_1": [1, 0, 0, 1, 0, None],
             }
         )
         # Rows 1..5 have weights 1+2+3+4+5 = 15 (n=5).
+        # F1: row 3 is DK=999 (excluded via missing_codes), so rows 1,2,4,5 valid -> weights 1+2+4+5 = 12 (n=4).
         # Housing tenure: rows 1,2,3,4,6 valid (row 5 is DK=999), weights 1+2+3+4+6 = 16 (n=5).
         expected = {
-            "bank_account_own_name": (6 / 15, 2 / 5, 5),
+            "bank_account_own_name": (6 / 12, 2 / 4, 4),
             "burial_society": (1 / 15, 1 / 5, 5),
             "credit_card": (1 / 15, 1 / 5, 5),
             "electricity_access": (9 / 15, 3 / 5, 5),
@@ -81,6 +87,8 @@ class Harmonise2021Tests(unittest.TestCase):
             "housing_tenure_rent_free": (4 / 16, 1 / 5, 5),
             "housing_tenure_other": (6 / 16, 1 / 5, 5),
             "vehicle_finance_current": (3 / 15, 1 / 5, 5),
+            "household_vehicle_ownership": (4 / 15, 2 / 5, 5),
+            "personal_vehicle_ownership": (5 / 15, 2 / 5, 5),
         }
 
         with tempfile.TemporaryDirectory() as directory:

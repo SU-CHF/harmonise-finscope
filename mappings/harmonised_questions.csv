@@ -5,22 +5,22 @@ bank_account_own_name,Bank account in own name,2008,mapped,column,Q105_A;Q105_D;
 bank_account_own_name,Bank account in own name,2009,mapped,column,Q106_A;Q106_D;Q106_E;Q106_F;Q106_G;Q106_K;Q106_L;Q106_M;Q106_O,3,any,,exclude,,,,,Codes 3=Have now
 bank_account_own_name,Bank account in own name,2010,mapped,column,Q106_A;Q106_D;Q106_E;Q106_F;Q106_G;Q106_K;Q106_L;Q106_M;Q106_O;Q106_V,4,any,,exclude,,,,,"Codes 4=Have now (1=Never had and need, 2=Never had and don't need, 3=Used to have)"
 bank_account_own_name,Bank account in own name,2011,mapped,column,Q25_1;Q25_5;Q25_6;Q25_7;Q25_10;Q25_11;Q25_12;Q25_13;Q25_22;Q25_23,3,any,,exclude,,,,,Codes 3=Have now
-bank_account_own_name,Bank account in own name,2012,mapped,column,Q174_,1,single,,exclude,,,,instrument_break,
-bank_account_own_name,Bank account in own name,2013,mapped,column,Q174_,1,single,,exclude,,,,,
-bank_account_own_name,Bank account in own name,2014,mapped,column,Q174_,1,single,,exclude,,,,,
-bank_account_own_name,Bank account in own name,2015,mapped,column,F1,1,single,,exclude,,,,,
-bank_account_own_name,Bank account in own name,2016,mapped,column,F1,1,single,,exclude,,,,,
-bank_account_own_name,Bank account in own name,2017,mapped,column,F1,1,single,,exclude,,,,,
-bank_account_own_name,Bank account in own name,2018,mapped,column,F1,1,single,,exclude,,,,,
-bank_account_own_name,Bank account in own name,2019,mapped,column,F1,1,single,,exclude,,,,,
-bank_account_own_name,Bank account in own name,2021,mapped,column,F1,1,single,,exclude,,,,,Code 1=Yes; 2=No; 999=Don't know
+bank_account_own_name,Bank account in own name,2012,mapped,column,Q174_,1,single,,exclude,3,,,instrument_break,"Direct F1/Q174_ screener replaces 2006-2011 multi-product bank grid; 3=Don't know excluded"
+bank_account_own_name,Bank account in own name,2013,mapped,column,Q174_,1,single,,exclude,3,,,,Code 1=Yes; 2=No; 3=Don't know excluded
+bank_account_own_name,Bank account in own name,2014,mapped,column,Q174_,1,single,,exclude,3,,,,Code 1=Yes; 2=No; 3=Don't know excluded
+bank_account_own_name,Bank account in own name,2015,mapped,column,F1,1,single,,exclude,3,,,,Code 1=Yes; 2=No; 3=Don't know excluded
+bank_account_own_name,Bank account in own name,2016,mapped,column,F1,1,single,,exclude,3,,,,Code 1=Yes; 2=No; 3=Don't know excluded
+bank_account_own_name,Bank account in own name,2017,mapped,column,F1,1,single,,exclude,3,,,,Code 1=Yes; 2=No; 3=Don't know excluded
+bank_account_own_name,Bank account in own name,2018,mapped,column,F1,1,single,,exclude,3,,,,Code 1=Yes; 2=No; 3=Don't know excluded
+bank_account_own_name,Bank account in own name,2019,mapped,column,F1,1,single,,exclude,99,,,,Code 1=Yes; 2=No; 99=Don't know excluded
+bank_account_own_name,Bank account in own name,2021,mapped,column,F1,1,single,,exclude,999,,,,Code 1=Yes; 2=No; 999=Don't know excluded
 burial_society,Burial society membership,2006,mapped,column,Q67AP,3,single,,exclude,,,,,
-burial_society,Burial society membership,2007,mapped,column,Q128_A,3,single,,exclude,,,,wording_break,
+burial_society,Burial society membership,2007,mapped,column,Q128_A,3,single,,exclude,,,,wording_break,"Moved to top of funeral block and omitted 'not AVBOB' qualifier"
 burial_society,Burial society membership,2008,mapped,column,Q170_M,3,single,,exclude,,,,,
 burial_society,Burial society membership,2009,mapped,column,Q182_I,3,single,,exclude,,,,,
 burial_society,Burial society membership,2010,mapped,column,Q182_I,4,single,,exclude,,,,,
-burial_society,Burial society membership,2011,mapped,column,Q56_9,2,single,,exclude,,,,scale_break,
-burial_society,Burial society membership,2012,mapped,column,Q216_I,3,single,,exclude,,,,provider_break,
+burial_society,Burial society membership,2011,mapped,column,Q56_9,2,single,,exclude,,,,scale_break,"Ask Afrika provider change; explicit 'Have it in my name' vs 'Covered by somebody else' scale"
+burial_society,Burial society membership,2012,mapped,column,Q216_I,3,single,,exclude,,,,provider_break,"TNS provider change with redesigned funeral product grid"
 burial_society,Burial society membership,2013,mapped,column,Q216_I,3,single,,exclude,,,,,
 burial_society,Burial society membership,2014,mapped,column,Q216_I,3,single,,exclude,,,,,
 burial_society,Burial society membership,2015,mapped,column,I1_09,3,single,,exclude,,,,,
@@ -50,7 +50,7 @@ electricity_access,Home has electricity,2008,mapped,column,Q221_Q,1,single,,excl
 electricity_access,Home has electricity,2009,mapped,column,Q229_R,1,single,,exclude,,,,,
 electricity_access,Home has electricity,2010,not_available,,,,,,,,,,,Excluded: only primary cooking fuel proxy available in 2010.
 electricity_access,Home has electricity,2011,not_available,,,,,,,,,,,Excluded: only primary cooking fuel proxy (Q89_) available in 2011.
-electricity_access,Home has electricity,2012,mapped,column,Q106_,1,single,,exclude,,,,instrument_break,
+electricity_access,Home has electricity,2012,mapped,column,Q106_,1,single,,exclude,,,,instrument_break,"Direct household electricity question replaces 2006-2009 LSM item"
 electricity_access,Home has electricity,2013,mapped,column,Q106_,1,single,,exclude,,,,,
 electricity_access,Home has electricity,2014,mapped,column,Q106_,1,single,,exclude,,,,,
 electricity_access,Home has electricity,2015,mapped,column,A5,1,single,,exclude,,,,,
@@ -59,19 +59,19 @@ electricity_access,Home has electricity,2017,mapped,column,A5,1,single,,exclude,
 electricity_access,Home has electricity,2018,mapped,column,A5,1,single,,exclude,,,,,
 electricity_access,Home has electricity,2019,mapped,column,M10A,1,single,,exclude,,,,,
 electricity_access,Home has electricity,2021,mapped,column,M10a,1,single,,exclude,,,,,Code 1=Yes; direct household electricity question
-food_insecurity_often,Often went without food due to lack of money,2006,mapped,column,Q187A,1,single,,exclude,,,,,
-food_insecurity_often,Often went without food due to lack of money,2007,mapped,column,Q196_A,1,single,,exclude,,,,,
-food_insecurity_often,Often went without food due to lack of money,2008,mapped,column,Q216_A,1,single,,exclude,,,,,
-food_insecurity_often,Often went without food due to lack of money,2009,mapped,column,Q225_A,1,single,,exclude,,,,,
-food_insecurity_often,Often went without food due to lack of money,2010,mapped,column,Q225_A,1,single,,exclude,,,,,
+food_insecurity_often,Often went without food due to lack of money,2006,mapped,column,Q187A,1,single,,exclude,5,,,,Codes 1=Often; 5=Don't know excluded
+food_insecurity_often,Often went without food due to lack of money,2007,mapped,column,Q196_A,1,single,,exclude,5,,,,Codes 1=Often; 5=Don't know excluded
+food_insecurity_often,Often went without food due to lack of money,2008,mapped,column,Q216_A,1,single,,exclude,5,,,,Codes 1=Often; 5=Don't know excluded
+food_insecurity_often,Often went without food due to lack of money,2009,mapped,column,Q225_A,1,single,,exclude,5,,,,Codes 1=Often; 5=Don't know excluded
+food_insecurity_often,Often went without food due to lack of money,2010,mapped,column,Q225_A,1,single,,exclude,5,,,,Codes 1=Often; 5=DK excluded
 food_insecurity_often,Often went without food due to lack of money,2011,not_available,,,,,,,,,,,Excluded: 2011 asks a binary yes/no item rather than the frequency scale.
-food_insecurity_often,Often went without food due to lack of money,2012,mapped,column,Q164_A,1,single,,exclude,,,,,
-food_insecurity_often,Often went without food due to lack of money,2013,mapped,column,Q164_A,1,single,,exclude,,,,,
-food_insecurity_often,Often went without food due to lack of money,2014,mapped,column,Q164_A,1,single,,exclude,,,,,
+food_insecurity_often,Often went without food due to lack of money,2012,mapped,column,Q164_A,1,single,,exclude,5,,,,Codes 1=Often; 5=Don't know excluded
+food_insecurity_often,Often went without food due to lack of money,2013,mapped,column,Q164_A,1,single,,exclude,5,,,,Codes 1=Often; 5=Don't know excluded
+food_insecurity_often,Often went without food due to lack of money,2014,mapped,column,Q164_A,1,single,,exclude,5,,,,Codes 1=Often; 5=Don't know excluded
 food_insecurity_often,Often went without food due to lack of money,2015,not_available,,,,,,,,,,,Comparable food-insecurity frequency item not included in 2015.
-food_insecurity_often,Often went without food due to lack of money,2016,mapped,column,L15_1,1,single,,exclude,,,,,"Codes 1=Often, 2=Sometimes, 3=Rarely, 4=Never"
-food_insecurity_often,Often went without food due to lack of money,2017,mapped,column,L15_1,1,single,,exclude,,,,,"Codes 1=Often, 2=Sometimes, 3=Rarely, 4=Never, 20=Don't know"
-food_insecurity_often,Often went without food due to lack of money,2018,mapped,column,L15_1,1,single,,exclude,,,,,"Codes 1=Often, 2=Sometimes, 3=Rarely, 4=Never, 20=Don't know"
+food_insecurity_often,Often went without food due to lack of money,2016,mapped,column,L15_1,1,single,,exclude,5,,,,"Codes 1=Often, 2=Sometimes, 3=Rarely, 4=Never; 5=Don't know excluded"
+food_insecurity_often,Often went without food due to lack of money,2017,mapped,column,L15_1,1,single,,exclude,20,,,,"Codes 1=Often, 2=Sometimes, 3=Rarely, 4=Never; 20=Don't know excluded"
+food_insecurity_often,Often went without food due to lack of money,2018,mapped,column,L15_1,1,single,,exclude,20,,,,"Codes 1=Often, 2=Sometimes, 3=Rarely, 4=Never; 20=Don't know excluded"
 food_insecurity_often,Often went without food due to lack of money,2019,not_available,,,,,,,,,,,Comparable food-insecurity frequency item not included in 2019.
 food_insecurity_often,Often went without food due to lack of money,2021,not_available,,,,,,,,,,,Comparable food-insecurity frequency item not included in 2021.
 funeral_insurance,Funeral insurance coverage,2006,mapped,column,Q67AI;Q67AJ;Q67AK;Q67AL;Q67AM;Q67AN;Q67AO,3,any,,exclude,,,,,
@@ -79,7 +79,7 @@ funeral_insurance,Funeral insurance coverage,2007,mapped,prefix,Q128_,3,any,Q128
 funeral_insurance,Funeral insurance coverage,2008,mapped,prefix,Q170_,3,any,Q170_M,exclude,,,,,
 funeral_insurance,Funeral insurance coverage,2009,mapped,prefix,Q182_,3,any,Q182_I,exclude,,,,,
 funeral_insurance,Funeral insurance coverage,2010,mapped,prefix,Q182_,4,any,Q182_I,exclude,,,,,
-funeral_insurance,Funeral insurance coverage,2011,mapped,prefix,Q56_,2,any,Q56_9,exclude,,,,scale_break,
+funeral_insurance,Funeral insurance coverage,2011,mapped,prefix,Q56_,2,any,Q56_9,exclude,,,,scale_break,"Ask Afrika provider change; explicit 'Have it in my name' vs 'Covered by somebody else' scale"
 funeral_insurance,Funeral insurance coverage,2012,mapped,prefix,Q216_,3,any,Q216_I,exclude,,,,,
 funeral_insurance,Funeral insurance coverage,2013,mapped,prefix,Q216_,3,any,Q216_I,exclude,,,,,
 funeral_insurance,Funeral insurance coverage,2014,mapped,prefix,Q216_,3,any,Q216_I,exclude,,,,,
@@ -198,8 +198,8 @@ life_insurance,Life insurance coverage,2006,mapped,column,Q67BC,3,single,,exclud
 life_insurance,Life insurance coverage,2007,mapped,column,Q145_A,3,single,,exclude,,,,,
 life_insurance,Life insurance coverage,2008,mapped,column,Q149_M,3,single,,exclude,,,,,
 life_insurance,Life insurance coverage,2009,mapped,column,Q151_M,3,single,,exclude,,,,,
-life_insurance,Life insurance coverage,2010,mapped,column,Q151_M,3,single,,exclude,,,,,
-life_insurance,Life insurance coverage,2011,mapped,column,Q45_13,2,single,,exclude,,,,scale_break,
+life_insurance,Life insurance coverage,2010,mapped,column,Q151_M,3,single,,exclude,0|5,,,,"Codes 3=Have now; 0 (unlabelled) and 5 (Not applicable) excluded"
+life_insurance,Life insurance coverage,2011,mapped,column,Q45_13,2,single,,exclude,,,,scale_break,"Ask Afrika provider change; explicit 'Have it in my name' vs 'Covered by somebody else' scale"
 life_insurance,Life insurance coverage,2012,mapped,column,Q207_L,3,single,,exclude,,,,,
 life_insurance,Life insurance coverage,2013,mapped,column,Q207_L,3,single,,exclude,,,,,
 life_insurance,Life insurance coverage,2014,mapped,column,Q207_L,3,single,,exclude,,,,,
@@ -215,7 +215,7 @@ mashonisa_borrowing,Borrowed from mashonisa or loan shark,2008,mapped,column,Q12
 mashonisa_borrowing,Borrowed from mashonisa or loan shark,2009,mapped,column,Q128_C,3,single,,exclude,,,,,
 mashonisa_borrowing,Borrowed from mashonisa or loan shark,2010,mapped,column,Q128_C,3,single,,exclude,,,,,
 mashonisa_borrowing,Borrowed from mashonisa or loan shark,2011,mapped,column,Q36_4,1,single,,exclude,,,,,"Codes 1=Yes, 2=No"
-mashonisa_borrowing,Borrowed from mashonisa or loan shark,2012,mapped,column,Q192_D,1,single,,exclude,,,,instrument_break,
+mashonisa_borrowing,Borrowed from mashonisa or loan shark,2012,mapped,column,Q192_D,1,single,,exclude,,,,instrument_break,"Past-12-months borrowing (G2/G3) replaces 2006-2011 current borrowing"
 mashonisa_borrowing,Borrowed from mashonisa or loan shark,2013,mapped,column,Q192_D,1,single,,exclude,,,,,
 mashonisa_borrowing,Borrowed from mashonisa or loan shark,2014,mapped,column,Q192_D,1,single,,exclude,,,,,
 mashonisa_borrowing,Borrowed from mashonisa or loan shark,2015,mapped,column,G3_04,1,single,,exclude,,G1_5,1,,"Code 1=Yes, 2=No; G1_5=1 (None of these in borrowing screener) coded as 0"
@@ -244,8 +244,8 @@ stokvel_membership,Membership of a stokvel,2007,mapped,column,Q162_F,3,single,,e
 stokvel_membership,Membership of a stokvel,2008,mapped,column,Q193_G,3,single,,exclude,,,,,
 stokvel_membership,Membership of a stokvel,2009,mapped,column,Q202_I,3,single,,exclude,,,,,
 stokvel_membership,Membership of a stokvel,2010,mapped,column,Q202_I,3,single,,exclude,,,,,
-stokvel_membership,Membership of a stokvel,2011,mapped,column,Q65_15,2,single,,exclude,,,,,"Codes 1=Don't have, 2=Have now, 3=DK, 4=NA"
-stokvel_membership,Membership of a stokvel,2012,mapped,column,Q114_D,1,single,,exclude,,,,instrument_break,
+stokvel_membership,Membership of a stokvel,2011,mapped,column,Q65_15,2,single,,exclude,3|4,,,,"Codes 1=Don't have, 2=Have now; 3=DK and 4=NA excluded"
+stokvel_membership,Membership of a stokvel,2012,mapped,column,Q114_D,1,single,,exclude,,,,instrument_break,"Moved from investment/savings product grid into social-groups module"
 stokvel_membership,Membership of a stokvel,2013,mapped,column,Q114_D,1,single,,exclude,,,,,
 stokvel_membership,Membership of a stokvel,2014,mapped,column,Q114_D,1,single,,exclude,,,,,
 stokvel_membership,Membership of a stokvel,2015,mapped,column,A7_2,1,single,,exclude,,,,,
@@ -269,3 +269,33 @@ vehicle_finance_current,Current formal vehicle finance,2017,mapped,column,F7_3,3
 vehicle_finance_current,Current formal vehicle finance,2018,mapped,column,F7_3,3,single,,exclude,,,,,Bank or dealer finance held now
 vehicle_finance_current,Current formal vehicle finance,2019,mapped,column,F7_03,3,single,,exclude,,,,,Bank or dealer finance held now
 vehicle_finance_current,Current formal vehicle finance,2021,mapped,column,F7_3,3,single,,exclude,,,,,Code 3=Have now; bank or dealer finance; no zero padding in 2021 field name
+household_vehicle_ownership,Adults living in a household with a motor vehicle,2006,mapped,column,Q196AF,1,single,,exclude,,,,,LSM household item: One or more motor vehicles (1=Yes; 0=No)
+household_vehicle_ownership,Adults living in a household with a motor vehicle,2007,mapped,column,Q204_AD,1,single,,exclude,,,,,LSM household item: One or more motor vehicles (1=Yes; 0=No)
+household_vehicle_ownership,Adults living in a household with a motor vehicle,2008,mapped,column,Q221_AF,1,single,,exclude,,,,,LSM household item: One or more motor vehicles (1=Yes; 0=No)
+household_vehicle_ownership,Adults living in a household with a motor vehicle,2009,mapped,column,Q229_AG,1,single,,exclude,,,,,LSM household item: One or more motor vehicles (1=Yes; 0=No)
+household_vehicle_ownership,Adults living in a household with a motor vehicle,2010,mapped,column,Q229_AK,1,single,,exclude,0,,,wording_break,"LSM household item: There is a motor vehicle in our household (1=Yes; 2=No; 4 unlabelled 0s excluded)"
+household_vehicle_ownership,Adults living in a household with a motor vehicle,2011,mapped,column,Q123_24,1,single,,exclude,,,,,LSM household item: There is a motor vehicle in our household (1=Yes; 2=No)
+household_vehicle_ownership,Adults living in a household with a motor vehicle,2012,mapped,column,Q301_Y,1,single,,exclude,,,,wording_break,LSM household item narrowed to Motor car (1=Yes; 2=No)
+household_vehicle_ownership,Adults living in a household with a motor vehicle,2013,not_available,,,,,,,,,,,LSM household motor-vehicle item not present in 2013 dataset.
+household_vehicle_ownership,Adults living in a household with a motor vehicle,2014,mapped,column,Q301_Y,1,single,,exclude,,,,,LSM household item: Motor car (1=Yes; 2=No)
+household_vehicle_ownership,Adults living in a household with a motor vehicle,2015,not_available,,,,,,,,,,,LSM household motor-vehicle item not present in 2015 dataset.
+household_vehicle_ownership,Adults living in a household with a motor vehicle,2016,mapped,column,M5_25,1,single,,exclude,,,,,LSM household item: Motor car (1=Yes; 2=No)
+household_vehicle_ownership,Adults living in a household with a motor vehicle,2017,mapped,column,M5_25,1,single,,exclude,,,,,LSM household item: Motor car (1=Yes; 0=No)
+household_vehicle_ownership,Adults living in a household with a motor vehicle,2018,mapped,column,M5_25,1,single,,exclude,,,,,LSM household item: Motor car (1=Yes; 0=No)
+household_vehicle_ownership,Adults living in a household with a motor vehicle,2019,not_available,,,,,,,,,,,"Excluded: LSM column-label misalignment in FS_2019.dta/.sav (LSM_25 yields 9.2% and diverges from H1_1; motor-car responses align with LSM_24)."
+household_vehicle_ownership,Adults living in a household with a motor vehicle,2021,mapped,column,M8A_7,1,single,,exclude,,,,wording_break,"Direct household item: Do you or anyone in this household have a motor vehicle/s (1=Yes; 2=No)"
+personal_vehicle_ownership,Personally owns a motor vehicle,2006,mapped,column,Q123B,1,single,,exclude,,,,,Assets owned: Vehicle or Car (1=Yes; 0=No)
+personal_vehicle_ownership,Personally owns a motor vehicle,2007,not_available,,,,,,,,,,,Personal vehicle ownership item not included in 2007.
+personal_vehicle_ownership,Personally owns a motor vehicle,2008,mapped,column,Q159_B,1,single,,exclude,,,,,Assets currently have: Vehicle or Car (1=Yes; 0=No)
+personal_vehicle_ownership,Personally owns a motor vehicle,2009,mapped,column,Q172_B,1,single,,exclude,,,,,Assets currently have: Vehicle or car (1=Yes; 2=No)
+personal_vehicle_ownership,Personally owns a motor vehicle,2010,not_available,,,,,,,,,,,Personal vehicle ownership item not included in 2010.
+personal_vehicle_ownership,Personally owns a motor vehicle,2011,not_available,,,,,,,,,,,Personal vehicle ownership item not included in 2011.
+personal_vehicle_ownership,Personally owns a motor vehicle,2012,not_available,,,,,,,,,,,Personal vehicle ownership item not included in 2012.
+personal_vehicle_ownership,Personally owns a motor vehicle,2013,not_available,,,,,,,,,,,Personal vehicle ownership item not included in 2013.
+personal_vehicle_ownership,Personally owns a motor vehicle,2014,not_available,,,,,,,,,,,Personal vehicle ownership item not included in 2014.
+personal_vehicle_ownership,Personally owns a motor vehicle,2015,not_available,,,,,,,,,,,Personal vehicle ownership item not included in 2015.
+personal_vehicle_ownership,Personally owns a motor vehicle,2016,not_available,,,,,,,,,,,Personal vehicle ownership item not included in 2016.
+personal_vehicle_ownership,Personally owns a motor vehicle,2017,not_available,,,,,,,,,,,Personal vehicle ownership item not included in 2017.
+personal_vehicle_ownership,Personally owns a motor vehicle,2018,mapped,column,H0c_1,1,single,,exclude,,,,instrument_break,"Asset ownership module (H0c): personally own or paying off a motor car (1=Yes; 0=No)"
+personal_vehicle_ownership,Personally owns a motor vehicle,2019,mapped,column,H1_1,1,single,,exclude,,,,,Asset ownership module (H1): personally own or paying off a motor vehicle (1=Yes; 2=No)
+personal_vehicle_ownership,Personally owns a motor vehicle,2021,mapped,column,H1_1,1,single,,exclude,,,,,Asset ownership module (H1): personally own or paying off a motor vehicle (1=Yes; 0=No)

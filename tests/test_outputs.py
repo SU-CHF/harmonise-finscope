@@ -66,6 +66,10 @@ class PublishedOutputTests(unittest.TestCase):
         for year in (2011, 2015, 2019, 2021):
             self.assertTrue(pd.isna(self.wide.loc[year, "food_insecurity_often"]))
         self.assertTrue(pd.isna(self.wide.loc[2015, "retirement_product"]))
+        for year in (2013, 2015, 2019):
+            self.assertTrue(pd.isna(self.wide.loc[year, "household_vehicle_ownership"]))
+        for year in (2007, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017):
+            self.assertTrue(pd.isna(self.wide.loc[year, "personal_vehicle_ownership"]))
 
     def test_item_response_counts_and_2015_empty_row_filter(self):
         required = {"year", "indicator_id", "value", "weighting", "n_valid", "n_total", "n_missing", "break_flag"}
@@ -122,6 +126,19 @@ class PublishedOutputTests(unittest.TestCase):
                         places=6,
                         msg=f"JSON/CSV mismatch for {col} in {year}",
                     )
+
+        # Verify homepage JSON break_flags match long CSV break_flag rows
+        self.assertIn("break_flags", self.summary)
+        weighted = self.long.loc[self.long["weighting"] == "weighted"].copy()
+        weighted["break_flag"] = weighted["break_flag"].fillna("").astype(str).str.strip()
+        expected_breaks = {}
+        for _, row in weighted.loc[weighted["break_flag"] != ""].iterrows():
+            expected_breaks.setdefault(row["indicator_id"], {})[str(int(row["year"]))] = row["break_flag"]
+        actual_breaks = {
+            ind: {yr: info["flag"] for yr, info in yr_map.items()}
+            for ind, yr_map in self.summary["break_flags"].items()
+        }
+        self.assertEqual(actual_breaks, expected_breaks)
 
 
 if __name__ == "__main__":

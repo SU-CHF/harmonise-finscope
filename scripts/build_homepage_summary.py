@@ -16,22 +16,91 @@ from pathlib import Path
 from typing import Dict, Iterable, List, Optional
 
 
-def build_indicator_labels(mapping_path: Path, indicators: Iterable[str]) -> Dict[str, str]:
-    """Return a mapping of indicator ids to human-readable labels."""
+BREAK_FLAG_LABELS: Dict[str, str] = {
+    "instrument_break": "Instrument break",
+    "provider_break": "Provider break",
+    "routing_break": "Routing break",
+    "scale_break": "Scale break",
+    "wording_break": "Wording break",
+    "wording_restriction": "Wording restriction",
+}
+
+PUBLIC_BREAK_NOTES: Dict[tuple[str, str], str] = {
+    ("bank_account_own_name", "2012"): "Direct ownership question replaces multi-product bank grid",
+    ("burial_society", "2007"): "Item moved to top of funeral block; 'not AVBOB' qualifier omitted",
+    ("burial_society", "2011"): "Response scale distinguishes own-name vs covered by somebody else",
+    ("burial_society", "2012"): "Survey provider change and redesigned funeral product grid",
+    ("burial_society", "2021"): "CAPI autofill linked social-group membership to own-name holding",
+    ("electricity_access", "2012"): "Direct household electricity question replaces LSM item",
+    ("funeral_insurance", "2011"): "Response scale distinguishes own-name vs covered by somebody else",
+    ("home_loan", "2008"): "Question restricted to home loans from 'one of the big banks'",
+    ("home_loan", "2009"): "Question restricted to home loans from 'one of the big banks'",
+    ("home_loan", "2010"): "Question restricted to home loans from 'one of the big banks'",
+    ("household_vehicle_ownership", "2010"): "Reworded to 'There is a motor vehicle in our household'",
+    ("household_vehicle_ownership", "2012"): "LSM item narrowed from 'motor vehicle' to 'Motor car'",
+    ("household_vehicle_ownership", "2021"): "Direct household motor-vehicle question replaces LSM item",
+    ("life_insurance", "2011"): "Response scale distinguishes own-name vs covered by somebody else",
+    ("mashonisa_borrowing", "2012"): "Past-12-months borrowing replaces current borrowing",
+    ("mashonisa_borrowing", "2021"): "Debt screener autofill broadened routing into borrowing follow-up",
+    ("personal_vehicle_ownership", "2018"): "Resumed in redesigned personal asset-ownership module",
+    ("stokvel_membership", "2012"): "Moved from savings product grid into social-groups module",
+}
+
+
+def build_indicator_metadata(
+    mapping_path: Path, indicators: Iterable[str]
+) -> tuple[Dict[str, str], Dict[str, Dict[str, Dict[str, str]]]]:
+    """Return indicator labels and per-indicator structural break metadata."""
+    indicator_list = list(indicators)
     if not mapping_path.exists():
-        return {indicator: indicator.replace("_", " ").title() for indicator in indicators}
+        return (
+            {indicator: indicator.replace("_", " ").title() for indicator in indicator_list},
+            {},
+        )
 
     labels: Dict[str, str] = {}
+    break_flags: Dict[str, Dict[str, Dict[str, str]]] = {}
+    indicator_set = set(indicator_list)
+
     with mapping_path.open(newline="", encoding="utf-8") as handle:
         reader = csv.DictReader(handle)
         for row in reader:
-            indicator_id = row.get("indicator_id")
-            indicator_label = row.get("indicator_label")
+            indicator_id = (row.get("indicator_id") or "").strip()
             if not indicator_id:
                 continue
-            labels.setdefault(indicator_id, indicator_label or indicator_id.replace("_", " ").title())
+            indicator_label = (row.get("indicator_label") or "").strip()
+            labels.setdefault(
+                indicator_id,
+                indicator_label or indicator_id.replace("_", " ").title(),
+            )
+            if indicator_id not in indicator_set:
+                continue
+            status = (row.get("status") or "mapped").strip()
+            flag = (row.get("break_flag") or "").strip()
+            year = (row.get("year") or "").strip()
+            if status == "mapped" and flag and year:
+                note = PUBLIC_BREAK_NOTES.get(
+                    (indicator_id, year), (row.get("notes") or "").strip()
+                )
+                entry: Dict[str, str] = {
+                    "flag": flag,
+                    "label": BREAK_FLAG_LABELS.get(flag, flag.replace("_", " ").capitalize()),
+                }
+                if note:
+                    entry["note"] = note
+                break_flags.setdefault(indicator_id, {})[year] = entry
 
-    return {indicator: labels.get(indicator, indicator.replace("_", " ").title()) for indicator in indicators}
+    ordered_labels = {
+        indicator: labels.get(indicator, indicator.replace("_", " ").title())
+        for indicator in indicator_list
+    }
+    return ordered_labels, break_flags
+
+
+def build_indicator_labels(mapping_path: Path, indicators: Iterable[str]) -> Dict[str, str]:
+    """Return a mapping of indicator ids to human-readable labels."""
+    labels, _ = build_indicator_metadata(mapping_path, indicators)
+    return labels
 
 
 def format_value(value: Optional[float]) -> Optional[float]:
@@ -86,7 +155,7 @@ def build_summary(input_path: Path, mapping_path: Path) -> Dict[str, List[Dict]]
 
     indicator_cols = [key for key in records[0].keys() if key != "year"]
 
-    labels = build_indicator_labels(mapping_path, indicator_cols)
+    labels, break_flags = build_indicator_metadata(mapping_path, indicator_cols)
 
     series = []
     for record in records:
@@ -95,7 +164,11 @@ def build_summary(input_path: Path, mapping_path: Path) -> Dict[str, List[Dict]]
             entry[indicator] = format_value(record.get(indicator))
         series.append(entry)
 
-    return {"indicator_labels": labels, "series": series}
+    return {
+        "indicator_labels": labels,
+        "break_flags": break_flags,
+        "series": series,
+    }
 
 
 def write_summary(summary: Dict, output_path: Path) -> None:

@@ -17,7 +17,121 @@
     "mashonisa_borrowing": "Borrowed from mashonisa or loan shark",
     "retirement_product": "Has retirement annuity, provident, or pension fund",
     "stokvel_membership": "Membership of a stokvel",
-    "vehicle_finance_current": "Current formal vehicle finance"
+    "vehicle_finance_current": "Current formal vehicle finance",
+    "household_vehicle_ownership": "Adults living in a household with a motor vehicle",
+    "personal_vehicle_ownership": "Personally owns a motor vehicle"
+  },
+  "break_flags": {
+    "bank_account_own_name": {
+      "2012": {
+        "flag": "instrument_break",
+        "label": "Instrument break",
+        "note": "Direct ownership question replaces multi-product bank grid"
+      }
+    },
+    "burial_society": {
+      "2007": {
+        "flag": "wording_break",
+        "label": "Wording break",
+        "note": "Item moved to top of funeral block; 'not AVBOB' qualifier omitted"
+      },
+      "2011": {
+        "flag": "scale_break",
+        "label": "Scale break",
+        "note": "Response scale distinguishes own-name vs covered by somebody else"
+      },
+      "2012": {
+        "flag": "provider_break",
+        "label": "Provider break",
+        "note": "Survey provider change and redesigned funeral product grid"
+      },
+      "2021": {
+        "flag": "routing_break",
+        "label": "Routing break",
+        "note": "CAPI autofill linked social-group membership to own-name holding"
+      }
+    },
+    "electricity_access": {
+      "2012": {
+        "flag": "instrument_break",
+        "label": "Instrument break",
+        "note": "Direct household electricity question replaces LSM item"
+      }
+    },
+    "funeral_insurance": {
+      "2011": {
+        "flag": "scale_break",
+        "label": "Scale break",
+        "note": "Response scale distinguishes own-name vs covered by somebody else"
+      }
+    },
+    "home_loan": {
+      "2008": {
+        "flag": "wording_restriction",
+        "label": "Wording restriction",
+        "note": "Question restricted to home loans from 'one of the big banks'"
+      },
+      "2009": {
+        "flag": "wording_restriction",
+        "label": "Wording restriction",
+        "note": "Question restricted to home loans from 'one of the big banks'"
+      },
+      "2010": {
+        "flag": "wording_restriction",
+        "label": "Wording restriction",
+        "note": "Question restricted to home loans from 'one of the big banks'"
+      }
+    },
+    "life_insurance": {
+      "2011": {
+        "flag": "scale_break",
+        "label": "Scale break",
+        "note": "Response scale distinguishes own-name vs covered by somebody else"
+      }
+    },
+    "mashonisa_borrowing": {
+      "2012": {
+        "flag": "instrument_break",
+        "label": "Instrument break",
+        "note": "Past-12-months borrowing replaces current borrowing"
+      },
+      "2021": {
+        "flag": "routing_break",
+        "label": "Routing break",
+        "note": "Debt screener autofill broadened routing into borrowing follow-up"
+      }
+    },
+    "stokvel_membership": {
+      "2012": {
+        "flag": "instrument_break",
+        "label": "Instrument break",
+        "note": "Moved from savings product grid into social-groups module"
+      }
+    },
+    "household_vehicle_ownership": {
+      "2010": {
+        "flag": "wording_break",
+        "label": "Wording break",
+        "note": "Reworded to 'There is a motor vehicle in our household'"
+      },
+      "2012": {
+        "flag": "wording_break",
+        "label": "Wording break",
+        "note": "LSM item narrowed from 'motor vehicle' to 'Motor car'"
+      },
+      "2021": {
+        "flag": "wording_break",
+        "label": "Wording break",
+        "note": "Direct household motor-vehicle question replaces LSM item"
+      }
+    },
+    "personal_vehicle_ownership": {
+      "2018": {
+        "flag": "instrument_break",
+        "label": "Instrument break",
+        "note": "Resumed in redesigned personal asset-ownership module"
+      }
+    }
   },
   "series": [
     {
@@ -26,7 +140,7 @@
       "burial_society": 18.5,
       "credit_card": 6.8,
       "electricity_access": 85.5,
-      "food_insecurity_often": 3.8,
+      "food_insecurity_often": 3.9,
       "funeral_insurance": 24.4,
       "home_loan": 6.1,
       "housing_tenure_owner": null,
@@ -39,7 +153,9 @@
       "mashonisa_borrowing": 0.2,
       "retirement_product": 10.2,
       "stokvel_membership": 6.5,
-      "vehicle_finance_current": 2.4
+      "vehicle_finance_current": 2.4,
+      "household_vehicle_ownership": 22.1,
+      "personal_vehicle_ownership": 12.9
     },
     {
       "year": 2007,
@@ -60,7 +176,9 @@
       "mashonisa_borrowing": 0.5,
       "retirement_product": 12.5,
       "stokvel_membership": 5.6,
-      "vehicle_finance_current": 2.9
+      "vehicle_finance_current": 2.9,
+      "household_vehicle_ownership": 27.0,
+      "personal_vehicle_ownership": null
     },
     {
       "year": 2008,
@@ -81,7 +199,9 @@
       "mashonisa_borrowing": 1.1,
       "retirement_product": 12.9,
       "stokvel_membership": 8.5,
-      "vehicle_finance_current": 3.2
+      "vehicle_finance_current": 3.2,
+      "household_vehicle_ownership": 26.6,
+      "personal_vehicle_ownership": 13.4
     },
     {
       "year": 2009,
@@ -102,7 +222,9 @@
       "mashonisa_borrowing": 1.6,
       "retirement_product": 14.2,
       "stokvel_membership": 8.3,
-      "vehicle_finance_current": 3.9
+      "vehicle_finance_current": 3.9,
+      "household_vehicle_ownership": 22.8,
+      "personal_vehicle_ownership": 14.2
     },
     {
       "year": 2010,
@@ -119,11 +241,13 @@
       "housing_tenure_renter": null,
       "housing_tenure_rent_free": null,
       "housing_tenure_other": null,
-      "life_insurance": 18.9,
+      "life_insurance": 19.2,
       "mashonisa_borrowing": 1.1,
       "retirement_product": 17.7,
       "stokvel_membership": 7.0,
-      "vehicle_finance_current": 4.7
+      "vehicle_finance_current": 4.7,
+      "household_vehicle_ownership": 34.4,
+      "personal_vehicle_ownership": null
     },
     {
       "year": 2011,
@@ -144,11 +268,13 @@
       "mashonisa_borrowing": 1.2,
       "retirement_product": 16.2,
       "stokvel_membership": 3.6,
-      "vehicle_finance_current": 4.5
+      "vehicle_finance_current": 4.5,
+      "household_vehicle_ownership": 29.8,
+      "personal_vehicle_ownership": null
     },
     {
       "year": 2012,
-      "bank_account_own_name": 63.0,
+      "bank_account_own_name": 63.2,
       "burial_society": 24.4,
       "credit_card": 7.6,
       "electricity_access": 90.5,
@@ -165,7 +291,9 @@
       "mashonisa_borrowing": 0.7,
       "retirement_product": 16.6,
       "stokvel_membership": 5.6,
-      "vehicle_finance_current": 3.7
+      "vehicle_finance_current": 3.7,
+      "household_vehicle_ownership": 24.2,
+      "personal_vehicle_ownership": null
     },
     {
       "year": 2013,
@@ -186,11 +314,13 @@
       "mashonisa_borrowing": 1.0,
       "retirement_product": 18.5,
       "stokvel_membership": 6.8,
-      "vehicle_finance_current": 4.1
+      "vehicle_finance_current": 4.1,
+      "household_vehicle_ownership": null,
+      "personal_vehicle_ownership": null
     },
     {
       "year": 2014,
-      "bank_account_own_name": 64.6,
+      "bank_account_own_name": 64.7,
       "burial_society": 23.9,
       "credit_card": 7.4,
       "electricity_access": 94.4,
@@ -207,7 +337,9 @@
       "mashonisa_borrowing": 1.4,
       "retirement_product": 15.9,
       "stokvel_membership": 5.4,
-      "vehicle_finance_current": 4.4
+      "vehicle_finance_current": 4.4,
+      "household_vehicle_ownership": 27.1,
+      "personal_vehicle_ownership": null
     },
     {
       "year": 2015,
@@ -228,7 +360,9 @@
       "mashonisa_borrowing": 0.9,
       "retirement_product": null,
       "stokvel_membership": 6.8,
-      "vehicle_finance_current": 3.4
+      "vehicle_finance_current": 3.4,
+      "household_vehicle_ownership": null,
+      "personal_vehicle_ownership": null
     },
     {
       "year": 2016,
@@ -236,7 +370,7 @@
       "burial_society": 23.7,
       "credit_card": 7.3,
       "electricity_access": 94.9,
-      "food_insecurity_often": 3.6,
+      "food_insecurity_often": 3.7,
       "funeral_insurance": 29.5,
       "home_loan": 5.6,
       "housing_tenure_owner": 58.2,
@@ -249,7 +383,9 @@
       "mashonisa_borrowing": 1.1,
       "retirement_product": 14.5,
       "stokvel_membership": 4.8,
-      "vehicle_finance_current": 2.7
+      "vehicle_finance_current": 2.7,
+      "household_vehicle_ownership": 24.0,
+      "personal_vehicle_ownership": null
     },
     {
       "year": 2017,
@@ -270,15 +406,17 @@
       "mashonisa_borrowing": 2.1,
       "retirement_product": 15.5,
       "stokvel_membership": 5.8,
-      "vehicle_finance_current": 2.3
+      "vehicle_finance_current": 2.3,
+      "household_vehicle_ownership": 22.0,
+      "personal_vehicle_ownership": null
     },
     {
       "year": 2018,
-      "bank_account_own_name": 79.8,
+      "bank_account_own_name": 79.9,
       "burial_society": 18.2,
       "credit_card": 7.1,
       "electricity_access": 97.3,
-      "food_insecurity_often": 2.9,
+      "food_insecurity_often": 3.0,
       "funeral_insurance": 36.7,
       "home_loan": 2.9,
       "housing_tenure_owner": 62.3,
@@ -291,7 +429,9 @@
       "mashonisa_borrowing": 2.8,
       "retirement_product": 18.1,
       "stokvel_membership": 9.1,
-      "vehicle_finance_current": 3.6
+      "vehicle_finance_current": 3.6,
+      "household_vehicle_ownership": 26.8,
+      "personal_vehicle_ownership": 10.7
     },
     {
       "year": 2019,
@@ -312,11 +452,13 @@
       "mashonisa_borrowing": 1.9,
       "retirement_product": 17.5,
       "stokvel_membership": 9.4,
-      "vehicle_finance_current": 3.5
+      "vehicle_finance_current": 3.5,
+      "household_vehicle_ownership": null,
+      "personal_vehicle_ownership": 7.5
     },
     {
       "year": 2021,
-      "bank_account_own_name": 80.5,
+      "bank_account_own_name": 81.6,
       "burial_society": 28.9,
       "credit_card": 6.0,
       "electricity_access": 95.9,
@@ -333,7 +475,9 @@
       "mashonisa_borrowing": 8.1,
       "retirement_product": 14.9,
       "stokvel_membership": 9.7,
-      "vehicle_finance_current": 3.2
+      "vehicle_finance_current": 3.2,
+      "household_vehicle_ownership": 26.4,
+      "personal_vehicle_ownership": 7.7
     }
   ]
 }

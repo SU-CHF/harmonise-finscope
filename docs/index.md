@@ -25,6 +25,7 @@ This dataset provides consistent time series assembled from the FinScope Consume
     <p id="chart-status" class="chart-status" role="status"></p>
     <canvas id="harmonised-chart" data-source="{{ '/assets/data/harmonised-summary.json' | relative_url }}"></canvas>
   </div>
+  <p class="chart-footnote">Dashed segments and hollow diamond markers indicate documented survey breaks or wording restrictions (hover for details; see <a href="data_dictionary">Data Dictionary</a>).</p>
 </div>
 
 <style>
@@ -86,6 +87,11 @@ This dataset provides consistent time series assembled from the FinScope Consume
 #harmonised-chart {
   width: 100% !important;
   height: 100% !important;
+}
+.chart-footnote {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
 }
 </style>
 

@@ -7,7 +7,7 @@ description: "Notes on harmonisation across waves."
 
 # Harmonisation notes
 
-Living document capturing contextual checks, questionnaire quirks, and modelling decisions made while harmonising FinScope Consumer South Africa survey waves (`2006–2019` and `2021`). See also the [Data Dictionary](data_dictionary) for the full indicator inventory and structural-break table, and [Feasibility & Limits](feasibility_notes) for outcomes that cannot be harmonised into continuous series.
+Living document capturing contextual checks, questionnaire quirks, and modelling decisions made while harmonising FinScope Consumer South Africa survey waves (`2006–2019` and `2021`). See also the [Data Dictionary](data_dictionary) for the full indicator inventory and structural-break table, and [Scope & Limits](feasibility_notes) for outcomes that are not harmonised across waves.
 
 ## General Notes
 
@@ -15,7 +15,7 @@ Living document capturing contextual checks, questionnaire quirks, and modelling
 - **Weights:** Weighted outputs use the wave-specific benchmarked adult person weight (`person_weight_var` in `mappings/year_weights.csv`). The 2005 wave lacks benchmark weights and is excluded from the harmonised weighted series. Household weights (`household_weight_var`) are retained in the private OneDrive Parquet from `2014` onward.
 - **Survey providers:** Provider changes introduce known instrument breaks—Research Surveys (`2006`), Ask Afrika (`2011`, weight renamed `WEIGHT`), and TNS (`2012`). Known breaks are tagged in `break_flag` in both the crosswalk and `docs/public_data/finscope_harmonised_long.csv`.
 - **2015 empty rows:** `FS_2015.dta` contains `6,713` raw rows of which the first `1,713` rows (rows `1–1713`) are completely empty across every variable (`0` non-NA cells). `scripts/harmonise.py` drops all completely empty rows before computing microdata and summary statistics—leaving exactly `5,000` valid respondents—while preserving the original 1-based `wave_row_id` (`1714–6713`) for lossless joins back to `FS_2015.dta`.
-- **Unified missing-value policy:** All mapped indicators use `missing_policy=exclude`, excluding true item non-response from denominators. Where a follow-up item is structurally skipped for screened-out respondents (`mashonisa_borrowing` in `2015` and `2021`), the crosswalk specifies `screen_field` and `screen_zero_codes` so screened-out respondents are coded `0` while genuine non-response / "Don't know" remains `NA`. Exact response counts (`n_valid`, `n_total`, `n_missing`) are published in `docs/public_data/finscope_harmonised_long.csv`.
+- **Missing-value policy:** All mapped indicators use `missing_policy=exclude`, excluding true item non-response from denominators. Explicit *"Don't know"* / *"Not applicable"* codes on direct questions and exhaustive partitions are also excluded via `missing_codes` in `mappings/harmonised_questions.csv`. On multi-product financial usage grids (`QP1`, `QB1`, `B1`, `Q25`, `F7`, `I1`, `H1`/`H3a`, `J1`), grid *"Don't know [what this product is]"* responses are treated as `0` (non-holding), matching FinScope reporting conventions so unfamiliarity with a financial product does not remove respondents from the denominator. Where a follow-up item is structurally skipped for screened-out respondents (`mashonisa_borrowing` in `2015` and `2021`), `screen_field` and `screen_zero_codes` code screened-out respondents as `0` while genuine non-response remains `NA`. Exact response counts (`n_valid`, `n_total`, `n_missing`) are published in `docs/public_data/finscope_harmonised_long.csv`.
 
 ## Measures
 
@@ -41,7 +41,7 @@ Living document capturing contextual checks, questionnaire quirks, and modelling
 
 ### Bank Account In Own Name (`bank_account_own_name`)
 - `2006–2011`: No single ownership screener; combines *"Have now"* across bank product items (`QP1`/`QB1`/`B1`/`Q25`). `2010` uses a five-point scale (`4 = Have now`).
-- `2012+` (`break_flag = instrument_break`): Switches to a single direct binary question (`Q174_`/`F1 = 1`), producing a visible level jump (`47.3% → 63.0%`).
+- `2012+` (`break_flag = instrument_break`): Switches to a single direct binary question (`Q174_`/`F1 = 1`), producing a visible level jump (`47.3% → 63.2%`). Explicit *"Don't know"* codes (`3` in `2012–2018`, `99` in `2019`, `999` in `2021`) are excluded via `missing_codes`.
 
 ### Home Has Electricity (`electricity_access`)
 - Direct household electricity questions appear from `2012` onward (`Q106_`, `A5`, `M10A`/`M10a`; `break_flag = instrument_break` in `2012`).
@@ -75,7 +75,7 @@ Living document capturing contextual checks, questionnaire quirks, and modelling
 ### Borrowed From Mashonisa / Loan Shark (`mashonisa_borrowing`)
 - `2006–2010` product grids ask about current borrowing (*"Borrowing now"* = `3`); `2011` uses binary yes/no (`Q36_4 = 1`).
 - `2012+` (`break_flag = instrument_break`) switch to past-12-months borrowing (`Q192_D`, `G3_04`/`G3_4`/`G3_6 = 1`).
-- **Structural skip handling:** In `2015` (`G3_04`) and `2021` (`G3_6`), respondents screened out by the borrowing-status screener have `NA` in `G3`. Audits against the raw data confirm `100%` exact alignment with the screener:
+- **Structural skip handling:** In `2015` (`G3_04`) and `2021` (`G3_6`), respondents screened out by the borrowing-status screener have `NA` in `G3`; cross-checks against the screener confirm exact alignment:
   - `2015`: all `4,369` `G3_04` NAs correspond to `G1_5 = 1` (*None of these*) → coded `0` via `screen_field=G1_5, screen_zero_codes=1` (`n_valid = 5,000 / 5,000`).
   - `2021` (`break_flag = routing_break`): `2,139` of `2,451` `G3_6` NAs correspond to `G2_6 = 1` (*None of these*) → coded `0` via `screen_field=G2_6, screen_zero_codes=1`, while the remaining `312` correspond to `G2_7 = 1` (*Don't know*) and remain `NA` (`n_valid = 5,352 / 5,664`). Additionally, the `2021` `G1`/`G2` debt autofill routed `3,213` respondents into `G3` (vs `631` in `2015`), contributing alongside potential COVID-era borrowing shifts to the `1.9% → 8.1%` jump.
 
@@ -89,3 +89,16 @@ Living document capturing contextual checks, questionnaire quirks, and modelling
 
 ### Current Formal Vehicle Finance (`vehicle_finance_current`)
 - Current formal bank or dealer vehicle loan/finance (`code 3 = Have now / Borrowing now`) across all 15 waves (`2006–2019` and `2021`).
+
+### Household Motor Vehicle Ownership (`household_vehicle_ownership`)
+- Measures the **share of South African adults living in a household with a motor vehicle** (weighted by `person_weight`; `household_weight` is available in the OneDrive Parquet from `2014` onward).
+- `2006–2009`: LSM household items (*"One or more motor vehicles"*, `Q196AF`, `Q204_AD`, `Q221_AF`, `Q229_AG`).
+- `2010–2011` (`break_flag = wording_break` in `2010`): Reworded to *"There is a motor vehicle in our household"* (`Q229_AK`, `Q123_24`; four unlabelled `0`s in `2010` excluded via `missing_codes`).
+- `2012`, `2014`, `2016–2018` (`break_flag = wording_break` in `2012`): LSM item narrowed to *"Motor car"* (`Q301_Y`, `M5_25`). `2013` and `2015` omit the LSM source item (`not_available`).
+- `2019` (`not_available`): In the 2019 microdata (`FS_2019.dta`/`.sav`), `LSM_25` (labelled *"Motor car"*) appears shifted by one column relative to the questionnaire items—yielding `9.2%` and diverging from the `H1_1` consistency check, whereas `LSM_24` (labelled *"Dishwashing machine"*) aligns with `H1_1` (`27.3%`). Because of this column-label misalignment, `2019` is marked `not_available`.
+- `2021` (`break_flag = wording_break`): Direct household item `M8A_7` (*"Do you or anyone who lives in this household have a motor vehicle/s i.e. car, bakkie, SUV/4x4, Minivan/Combi, van"*).
+
+### Personal Motor Vehicle Ownership (`personal_vehicle_ownership`)
+- Sparse series covering the six waves where personal vehicle ownership is directly asked (`2006`, `2008–2009`, `2018–2019`, and `2021`; `2007` and `2010–2017` marked `not_available`).
+- `2006` (`Q123B`) and `2008–2009` (`Q159_B`, `Q172_B`): *"Assets owned / currently have — Vehicle or car"* (`12.9%–14.2%`).
+- `2018–2021` (`break_flag = instrument_break` in `2018`): Personal asset-ownership module asking whether respondents *"personally own or are personally paying off"* a motor car (`2018 H0c_1`, `10.8%`) or motor vehicle (`2019`/`2021 H1_1`, `7.5%–7.8%`).

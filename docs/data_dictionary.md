@@ -29,14 +29,14 @@ This page documents the public wave-level datasets published on this site and th
 | `weighting` | string | `weighted` (using wave `person_weight`) or `unweighted`. |
 | `n_valid` | integer | Number of respondents with non-missing indicator (and non-missing weight for `weighted` rows). |
 | `n_total` | integer | Total valid respondents in the wave after dropping completely empty raw rows (`5,000` in 2015 after removing 1,713 leading blank rows). |
-| `n_missing` | integer | `n_total - n_valid`. Non-zero where respondents answered "Don't know" on excluded-DK items (housing tenure, 2021 `mashonisa_borrowing`) or had raw item non-response (2019 `life_insurance`, 28 rows). |
+| `n_missing` | integer | `n_total - n_valid`. Non-zero where explicit Don't know / Not applicable codes are excluded (`missing_codes`) or where raw item non-response occurs (e.g., 28 rows in 2019 `life_insurance`). |
 | `break_flag` | string | Machine-readable structural break tag when a known instrument, scale, wording, or routing break occurs in that wave (blank otherwise). |
 
 ---
 
 ## 2. Indicator inventory (`harmonised_questions.csv`)
 
-All mapped indicators use `missing_policy=exclude` (true item missingness excluded from denominators) and are aggregated with benchmarked adult person weights (`person_weight`). Structural skips where non-borrowers are routed past a follow-up question (`mashonisa_borrowing` in 2015 and 2021) are explicitly coded as `0` via `screen_field` and `screen_zero_codes`.
+All mapped indicators use `missing_policy=exclude` (true item missingness excluded from denominators) and are aggregated with benchmarked adult person weights (`person_weight`). Explicit "Don't know" / "Not applicable" / unlabelled non-response codes on direct questions and exhaustive partitions are excluded via `missing_codes`, whereas product-grid *"Don't know [what this product is]"* responses remain `0` (non-holding). Structural skips where non-borrowers are routed past a follow-up question (`mashonisa_borrowing` in 2015 and 2021) are explicitly coded as `0` via `screen_field` and `screen_zero_codes`.
 
 | `indicator_id` | Label | Mapped waves | Excluded (`not_available`) | Notes |
 |---|---|---|---|---|
@@ -58,8 +58,10 @@ All mapped indicators use `missing_policy=exclude` (true item missingness exclud
 | `retirement_product` | Has retirement annuity, provident, or pension fund | 2006–2014, 2016–2019, 2021 | 2015 | Any of RA, provident fund, or pension fund held now. |
 | `stokvel_membership` | Membership of a stokvel | 2006–2019, 2021 | — | Investment product grid (2006–2011) → social group module (2012+). |
 | `vehicle_finance_current` | Current formal vehicle finance | 2006–2019, 2021 | — | Current bank or dealer vehicle loan/finance. |
+| `household_vehicle_ownership` | Adults living in a household with a motor vehicle | 2006–2012, 2014, 2016–2018, 2021 | 2013, 2015, 2019 | Household LSM motor-vehicle / motor-car item (`2006–2018`) and direct household question `M8A_7` (`2021`); `2019` excluded due to LSM column-label misalignment in `FS_2019`. |
+| `personal_vehicle_ownership` | Personally owns a motor vehicle | 2006, 2008–2009, 2018–2019, 2021 | 2007, 2010–2017 | Assets-owned module (`2006`, `2008–2009`) and personal asset-ownership module (`2018–2021`, `H0c_1`/`H1_1`). |
 
-> **Housing tenure weighting:** All public housing tenure shares are weighted by `person_weight` and therefore measure the **share of South African adults** living in each dwelling tenure type (consistent with every other series on this site). CHF members who require household-weighted estimates for `2014–2021` can compute them directly from the OneDrive Parquet using `household_weight`.
+> **Household-attribute weighting:** Public series for housing tenure and `household_vehicle_ownership` (as well as `electricity_access`) are weighted by `person_weight` and therefore measure the **share of South African adults** living in households with that attribute (consistent with every other series on this site). CHF members who require household-weighted estimates for `2014–2021` can compute them directly from the OneDrive Parquet using `household_weight`.
 
 ---
 
@@ -71,13 +73,17 @@ Treat cross-wave comparisons spanning the flagged waves below with caution. Ever
 |---|---|---|---|
 | `2007` | `burial_society` | `wording_break` | Burial society moved to the top of the funeral block and the usual *"not AVBOB"* qualifier was omitted (`18.5% → 29.0%`). |
 | `2008–2010` | `home_loan` | `wording_restriction` | Question wording narrowed to home loans *"from one of the big banks"* rather than any lender. |
+| `2010` | `household_vehicle_ownership` | `wording_break` | Reworded from *"One or more motor vehicles"* (`2006–2009`) to *"There is a motor vehicle in our household"* (`22.8% → 34.4%`). |
 | `2011` | `funeral_insurance`, `life_insurance`, `burial_society` | `scale_break` | Provider change (Ask Afrika) and shift to explicit *"Have it in my name"* vs *"Covered by somebody else"* response options. |
-| `2012` | `bank_account_own_name` | `instrument_break` | Replaced multi-product bank usage grid (`2006–2011`) with single direct screener `F1` (`47.3% → 63.0%`). |
+| `2012` | `bank_account_own_name` | `instrument_break` | Replaced multi-product bank usage grid (`2006–2011`) with single direct screener `F1` (`47.3% → 63.2%`). |
 | `2012` | `burial_society` | `provider_break` | Survey provider moved from Ask Afrika to TNS with redesigned funeral grid (`12.1% → 24.4%`). |
 | `2012` | `electricity_access` | `instrument_break` | Switched from LSM / household-item electricity checks (`2006, 2008–2009`) to direct household electricity question (`A7`/`A5`/`M10a`). |
+| `2012` | `household_vehicle_ownership` | `wording_break` | LSM item narrowed from *"motor vehicle"* (`2010–2011`) to *"Motor car"* (`29.8% → 24.2%`). |
 | `2012` | `mashonisa_borrowing` | `instrument_break` | Shifted from current borrowing (`2006–2011`) to borrowing in the past 12 months (`G2`/`G3`). |
 | `2012` | `stokvel_membership` | `instrument_break` | Moved from investment/savings product grid (`2006–2011`) into the social-groups module (`A12`/`A7`/`C7`). |
+| `2018` | `personal_vehicle_ownership` | `instrument_break` | Resumed after an 8-year gap in the redesigned personal asset-ownership module (`H0c_1`/`H1_1`: *"personally own or paying off"*). |
 | `2021` | `burial_society` | `routing_break` | 2021 CAPI script autofilled `I1_10 = 3` (*Have it in my name*) for all 1,052 respondents who reported burial-society membership in `C7_3`, shifting respondents out of code `4` (*Covered by somebody else*) (`18.3% → 28.9%`). |
+| `2021` | `household_vehicle_ownership` | `wording_break` | Direct household motor-vehicle item (`M8A_7`: *"car, bakkie, SUV/4x4, Minivan/Combi, van"*) replaces earlier LSM *"Motor car"* item. |
 | `2021` | `mashonisa_borrowing` | `routing_break` | 2021 `G1`/`G2` debt autofill routed a much larger share of respondents into `G3` (`3,213` vs `631` in 2015); `G2_6 = 1` (*None of these*) is coded `0` and `G2_7 = 1` (*Don't know*, 312 rows) is excluded (`1.9% → 8.1%`). |
 
 ---
@@ -97,7 +103,7 @@ Stored at `$FINSCOPE_ROOT/harmonised/finscope_harmonised_respondents.parquet` (`
 | `gender` | `string` | Demographic | Harmonised gender (`Male`, `Female`). |
 | `province` | `string` | Demographic | South African province (9 standard names). |
 | `urban_rural` | `string` | Demographic | `Urban` or `Rural` (StatsSA GeoType). |
-| *18 indicator columns* | `Int8` | Indicator | Nullable binary (`0`, `1`, or `NA`) matching the table in Section 2. |
+| *20 indicator columns* | `Int8` | Indicator | Nullable binary (`0`, `1`, or `NA`) matching the table in Section 2. |
 
 ---
 

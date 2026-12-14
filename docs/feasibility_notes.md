@@ -1,42 +1,36 @@
 ---
 layout: default
-title: Feasibility & Limits
+title: Scope & Limits
 nav_order: 4
-description: "Why some requested household-finance outcomes cannot be represented as continuous cross-wave FinScope time series."
+description: "Household-finance topics in FinScope that are not harmonised into cross-wave time series."
 ---
 
-# Feasibility & Scope Limits
+# Scope & Unavailable Outcomes
 
-These notes record why several household-finance outcomes investigated during the FinScope Consumer South Africa harmonisation expansion cannot be represented as complete, comparable cross-wave time series, and where partial or wave-specific modules exist in the raw survey files (see [`template-project-FinScope`](https://github.com/SU-CHF/template-project-FinScope) for year-specific codebooks and questionnaires).
+Not every household-finance topic in the FinScope Consumer South Africa surveys can be harmonised into a comparable cross-wave time series. This page documents key outcomes that are excluded from the harmonised dataset—either because the survey does not measure them or because the underlying questions appear only in non-comparable, wave-specific modules. Where raw modules exist, CHF members can load individual waves via [`template-project-FinScope`](https://github.com/SU-CHF/template-project-FinScope) and join them onto the internal respondent-level dataset on `(survey_year, wave_row_id)`.
 
 ## Intrahousehold asset division
 
-The FinScope surveys do not observe how household assets are divided following divorce or inheritance. Selected waves record marital status, inheritance income, or whether a dwelling was inherited (e.g., 2011), but none identifies the assets allocated to each household member, ownership shares before and after a transition, or the terms of a divorce settlement. These fields therefore cannot support an intrahousehold asset-division series.
+FinScope does not observe how household assets are divided following divorce or inheritance. Selected waves record marital status, inheritance income, or whether a dwelling was inherited (e.g., 2011), but none identifies asset ownership shares across household members or the terms of a divorce settlement.
 
-## Housing tenure and imputed rent
+## Imputed rent
 
-Housing tenure is harmonised on the clean, strictly comparable subset of waves (`2012–2014` and `2016–2021`) as an exhaustive five-category partition of adults' dwelling tenure (`housing_owner_mortgage`, `housing_owner_outright`, `housing_tenure_renter`, `housing_tenure_rent_free`, `housing_tenure_other`, plus combined `housing_tenure_owner`). Earlier waves (`2006–2009`) lack mortgage/outright/rent-free categories; `2010–2011` reword ownership as *"Bought..."* and split out RDP, government-subsidised, tribal-land, and inherited housing; and `2015` splits out RDP and extended-RDP codes (`7–8`), pulling ~12 percentage points out of outright ownership relative to adjacent waves. Those waves are marked `not_available` rather than silently pooled across incompatible instruments.
-
-**Imputed rent** is not available in FinScope: owner-occupiers are not asked the market rent their dwelling could command, and expenditure items in later waves combine rent with rates and levies. Those amounts cannot be treated as either pure rent or imputed rent without unsupported assumptions.
-
-## Vehicle ownership
-
-Personal vehicle ownership is observed directly only in sparse waves (`2006`, `2008–2009`, `2018–2019`, and `2021` via `H1_1`). Intervening waves contain household-level motor-vehicle items (LSM amenities) or lifestyle questions about pre-owned/exotic vehicles. Because these differ in unit of observation (household vs individual) and coverage, they are not combined into a single continuous ownership series. **Current formal bank or dealer vehicle finance** (`vehicle_finance_current`) is observed consistently across `2006–2021` and is harmonised instead. Researchers needing wave-specific personal or household vehicle items can extract them from the raw waves using `template-project-FinScope`.
+Owner-occupiers are not asked the market rent their dwelling could command, and housing expenditure items in later waves combine rent with rates and levies. Imputed rent therefore cannot be constructed without unsupported assumptions. (For harmonised dwelling tenure status across `2012–2014` and `2016–2021`, see [Harmonisation notes](harmonisation_notes).)
 
 ## Financial literacy
 
 FinScope does not contain a consistent cross-wave financial-literacy measure:
-- `2006–2009` ask respondents whether they understand selected financial terms (self-reported knowledge).
-- `2010–2018` contain no comparable general financial-literacy module.
-- `2019` introduces objective inflation and interest questions (`L9` and `L10`).
-- `2021` omits the 2019 objective questions and includes only self-assessments about understanding financial contracts and fees.
+- `2006–2009`: multi-item battery of self-reported familiarity with selected financial terms.
+- `2010–2018`: no general financial-literacy module.
+- `2019`: objective inflation and interest questions (`L9` and `L10`), asked in that wave only.
+- `2021`: omits the 2019 objective questions and includes only self-assessments on understanding financial contracts and fees.
 
-Because self-reported familiarity and objective test items measure different constructs and appear in non-overlapping waves, they cannot form a continuous financial-literacy time series.
+Because these modules measure different constructs and do not overlap across waves, they are kept as wave-specific items in the raw survey files.
 
 ## Multiple insurance policies
 
-Policy counts per individual are available only in selected early modules: `2006` counts current life policies, and `2008–2009` record policy counts by insurance type (with funeral-policy counts in `2008`). From `2010` onward, waves record whether each product category is held, not the number of distinct policies held by the respondent. Counting distinct product categories or provider channels would conflate multi-channel holding with multiple policies and is therefore not used as a substitute.
+Policy counts per individual appear only in three early waves with changing scope: `2006` counts current life policies only, whereas `2008–2009` record policy counts by insurance type (with funeral-policy counts in `2008`). From `2010` onward, questionnaires record whether a product category is held rather than the number of distinct policies. Counting distinct product categories or provider channels would conflate multi-channel holding with holding multiple policies, so policy counts remain wave-specific in the raw files.
 
 ## Multiple lives covered on a single policy
 
-The `2015–2019` surveys ask how many people in total are covered under each type of funeral cover held in the respondent's own name (e.g., `I2` in 2019), but they do not assign policy identifiers or distinguish whether a respondent holds more than one policy within a channel. The `2021` funeral module retains product holding and provider questions but omits the number of people covered. As a result, the data cannot establish multi-life coverage per distinct policy or support a full `2006–2021` time series. The harmonised funeral, burial-society, and life-insurance series track own-name holding across waves.
+The `2015–2019` surveys ask how many people in total are covered under each funeral-cover channel held in the respondent's own name (e.g., `I2` in 2019), but do not assign policy identifiers or distinguish whether a respondent holds more than one policy within a channel. The `2021` funeral module omits covered-life counts altogether. As a result, the data cannot identify multiple lives covered *per distinct policy* across waves, and `I2` remains a wave-specific module in the raw files.
