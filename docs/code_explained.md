@@ -2,7 +2,7 @@
 layout: default
 title: Code explained
 nav_order: 2
-description: "How the crosswalk and harmonisation pipeline produce respondent microdata and public series."
+description: "How the crosswalk and harmonisation pipeline produce the published wave-level series."
 ---
 
 # Code explained
@@ -15,21 +15,9 @@ All cross-wave harmonisation rules live in three CSV lookup tables under `mappin
 - `mappings/harmonised_demographics.csv` — one row per `(variable_id, year)` for core respondent demographics (`age`, `gender`, `province`, `urban_rural`), specifying `value_type` (`numeric`, `numeric_from_label`, or `categorical`), JSON `recode_map`, and `missing_codes`.
 - `mappings/year_weights.csv` — survey-wave metadata recording `person_weight_var`, `household_weight_var` (2014 onward), and `respondent_id_var`.
 
-## Generated outputs
+## Public wave-level files
 
-### Private respondent-level microdata (CHF OneDrive only)
-Written to `$FINSCOPE_ROOT/harmonised/` (never committed to Git):
-
-- `finscope_harmonised_respondents.parquet` — pooled respondent-level dataset across harmonised waves, containing:
-  - Keys: `survey_year`, `wave_row_id` (1-based row position in `FS_{year}.dta` for exact 1:1 joins back to raw waves), and native `respondent_id`.
-  - Weights: `person_weight` and `household_weight` (nullable before 2014).
-  - Core demographics: `age`, `gender`, `province`, `urban_rural`.
-  - Harmonised binary indicators (`0` / `1` / `NA`).
-- `harmonised_metadata.json` — build timestamp, git commit SHA, wave row counts, and column inventory.
-- `codebook.csv` — data dictionary for every column in the Parquet file.
-
-### Public wave-level aggregates (GitHub & docs site)
-Derived directly from the same respondent-level frames so public series and private microdata stay in lockstep:
+The pipeline recodes survey responses using the crosswalk, then computes wave-level estimates from those recoded responses.
 
 - `docs/public_data/finscope_harmonised.csv` (copied from `outputs/finscope_harmonised.csv`) — wide table with one row per survey year and person-weighted adult shares for each harmonised indicator.
 - `docs/public_data/finscope_harmonised_long.csv` (copied from `outputs/finscope_harmonised_long.csv`) — long-format wave summary with both weighted and unweighted yearly shares, item response counts (`n_valid`, `n_total`, `n_missing`), and `break_flag`.
@@ -40,29 +28,10 @@ Derived directly from the same respondent-level frames so public series and priv
 - `mappings/` — canonical public crosswalk CSVs.
 - `scripts/` — Python pipeline (`harmonise.py`, `build_homepage_summary.py`, `summary_table.py`).
 - `docs/` — Jekyll documentation site, harmonisation notes, and public aggregate data.
-- `tests/` — unit tests verifying crosswalk integrity, demographic recoding, and microdata/summary consistency.
+- `tests/` — unit tests covering crosswalk rules, demographic recoding, and published summaries.
 
-For raw-wave inspection, committed Stata codebooks (`FS_2005`–`FS_2021`), and reviewed questionnaire Markdown, see [`template-project-FinScope`](https://github.com/SU-CHF/template-project-FinScope).
+For R tools, survey codebooks, and questionnaires, see [`template-project-FinScope`](https://github.com/SU-CHF/template-project-FinScope).
 
 ## Running the pipeline locally
 
-### Prerequisites
-- Python 3.10+ with `pandas`, `numpy`, `pyreadstat`, `pyarrow`, and `python-dotenv` (`pip install -r requirements.txt`).
-- Access to the FinScope Consumer South Africa survey extracts (`FS_{year}.dta`) on CHF OneDrive.
-
-### Configure data access
-Copy `.env.example` to `.env` and set `FINSCOPE_ROOT` to the folder containing `dta/`, `sav/`, `excel/`, and `questionnaires/`:
-
-```bash
-cp .env.example .env
-# Edit .env:
-# FINSCOPE_ROOT=/absolute/path/to/OneDrive/data/finscope
-```
-
-### Run harmonisation and tests
-
-```bash
-make harmonise   # Exports OneDrive Parquet + refreshes public CSV/JSON
-make test        # Runs unit test suite
-make summary     # Prints wave-level weighted shares
-```
+To reproduce the estimates, you need access to the FinScope Consumer South Africa Stata extracts. The [repository README](https://github.com/SU-CHF/harmonise-finscope#prerequisites) covers setup, configuration, and the commands to run the pipeline and tests.

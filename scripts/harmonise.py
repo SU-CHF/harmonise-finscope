@@ -3,10 +3,8 @@
 Harmonise FinScope Consumer South Africa waves using the canonical CSV crosswalk.
 
 Produces:
-1. Private respondent-level microdata (Parquet + metadata JSON + codebook CSV)
-   written directly to OneDrive under $FINSCOPE_ROOT/harmonised/ (never committed).
-2. Public wave-level summary CSVs (wide and long) derived from the exact same
-   respondent-level frames.
+1. Wave-level summary CSVs in wide and long formats.
+2. An optional respondent-level Parquet export with a metadata JSON and codebook.
 
 Usage:
     python scripts/harmonise.py
@@ -338,10 +336,9 @@ def export_microdata(
         respondents.to_parquet(microdata_path, engine="pyarrow", index=False)
     except PermissionError as exc:
         raise PermissionError(
-            f"Cannot write harmonised microdata to '{microdata_path.parent}' (folder may be "
-            "read-only on SharePoint/OneDrive). Set FINSCOPE_HARMONISED_ROOT in .env or pass "
-            "--microdata-output to stage the export in a writable directory before uploading "
-            "to data/finscope/harmonised/."
+            f"Cannot write harmonised microdata to '{microdata_path.parent}'. "
+            "Set FINSCOPE_HARMONISED_ROOT in .env or pass --microdata-output "
+            "to select a writable destination."
         ) from exc
 
     wave_counts = {
@@ -605,7 +602,7 @@ def harmonise(
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        description="Generate harmonised FinScope respondent Parquet (OneDrive) and wave summaries."
+        description="Generate harmonised FinScope wave summaries and an optional respondent-level export."
     )
     parser.add_argument(
         "--mapping-file",
@@ -642,8 +639,9 @@ def build_parser() -> argparse.ArgumentParser:
         type=Path,
         default=None,
         help=(
-            "Destination Parquet path for private respondent-level microdata. "
-            "Defaults to $FINSCOPE_ROOT/harmonised/finscope_harmonised_respondents.parquet."
+            "Full path for the respondent-level Parquet file. The default filename is "
+            "finscope_harmonised_respondents.parquet in $FINSCOPE_HARMONISED_ROOT "
+            "(if set) or $FINSCOPE_ROOT/harmonised/."
         ),
     )
     parser.add_argument(

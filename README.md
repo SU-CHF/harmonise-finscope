@@ -1,14 +1,14 @@
 # Harmonise FinScope
 
-This repository is the **source of truth for cross-wave FinScope Consumer South Africa harmonisation** at the Centre for Household Finance (CHF). It maintains the canonical public crosswalk, produces the private respondent-level harmonised dataset on CHF OneDrive, and publishes wave-level aggregate time series and documentation.
+This repository contains the code and survey-wave mappings used to harmonise FinScope Consumer South Africa indicators. The [project website](https://su-chf.github.io/harmonise-finscope/) provides downloadable wave-level estimates, an interactive chart, and notes on comparability across waves.
 
-> **Working directly with raw FinScope waves?** Use [`template-project-FinScope`](https://github.com/SU-CHF/template-project-FinScope), which houses the raw-wave R loaders, committed Stata codebooks, and reviewed questionnaire Markdown, and can pull this repository's canonical crosswalk or load the OneDrive harmonised Parquet directly.
+For R tools, survey codebooks, and questionnaires, see [`template-project-FinScope`](https://github.com/SU-CHF/template-project-FinScope).
 
 ## What this repository produces
 
-1. **Canonical public crosswalk (`mappings/`)** — machine-readable CSV lookup tables (`harmonised_questions.csv`, `harmonised_demographics.csv`, `year_weights.csv`) that any FinScope repository can pull directly.
-2. **Private respondent-level microdata (OneDrive)** — a pooled Parquet dataset (`$FINSCOPE_ROOT/harmonised/finscope_harmonised_respondents.parquet`) containing `survey_year`, `wave_row_id` (1-based raw row index for lossless joins back to `FS_{year}.dta`), `respondent_id`, `person_weight`, `household_weight`, harmonised core demographics (`age`, `gender`, `province`, `urban_rural`), and all harmonised indicators, accompanied by `harmonised_metadata.json` and `codebook.csv`. **Respondent microdata is never committed to this repository.**
-3. **Public wave-level series (`docs/`)** — weighted yearly aggregate indicators published via GitHub Pages (`docs/public_data/finscope_harmonised.csv`, `docs/public_data/finscope_harmonised_long.csv` with item response counts `n_valid`/`n_total` and structural break flags, and `docs/assets/data/harmonised-summary.json`), computed directly from the same harmonised respondent frames.
+1. **Crosswalk (`mappings/`)** — CSVs that define how to recode indicators and demographics and which survey weights to use in each wave.
+2. **Public wave-level series (`docs/`)** — the wide CSV provides weighted yearly estimates. The long CSV also includes unweighted estimates, item response counts, and flags for changes in survey wording or design. The homepage chart uses the summary JSON.
+3. **Respondent-level export** — users with access to the source extracts can generate a Parquet file with harmonised indicators, demographics, survey weights, and row identifiers, plus a metadata JSON and codebook. Keep respondent-level data out of the repository and website.
 
 ## Project layout
 
@@ -23,11 +23,11 @@ utils.py         # FINSCOPE_ROOT path helpers and Stata/SPSS loaders
 
 ## Prerequisites
 
-1. Python ≥ 3.10 with dependencies in `requirements.txt` (`pandas`, `numpy`, `pyreadstat`, `pyarrow`, `python-dotenv`).
-2. Copy `.env.example` to `.env` and set `FINSCOPE_ROOT` to the FinScope folder on CHF OneDrive (containing `dta/`, `sav/`, `excel/`, `questionnaires/`):
+1. Python ≥ 3.10. Install dependencies with `python -m pip install -r requirements.txt`.
+2. Access to the FinScope Consumer South Africa Stata extracts (`dta/FS_{year}.dta`). Copy `.env.example` to `.env` and set `FINSCOPE_ROOT` to the directory containing `dta/`.
 
    ```text
-   FINSCOPE_ROOT=/absolute/path/to/OneDrive/data/finscope
+   FINSCOPE_ROOT=/path/to/finscope
    ```
 
 ## Workflow
@@ -40,7 +40,7 @@ utils.py         # FINSCOPE_ROOT path helpers and Stata/SPSS loaders
    ```bash
    make harmonise
    ```
-   This reads all mapped waves from `$FINSCOPE_ROOT/dta/FS_{year}.dta`, writes the private respondent-level Parquet + `harmonised_metadata.json` + `codebook.csv` to `$FINSCOPE_ROOT/harmonised/`, and refreshes the public wave-level CSV/JSON under `outputs/` and `docs/`.
+   This refreshes the wave-level CSVs in `outputs/` and `docs/public_data/`, and the chart JSON in `docs/assets/data/`. The default location for the respondent-level export (`finscope_harmonised_respondents.parquet`, `harmonised_metadata.json`, and `codebook.csv`) is `$FINSCOPE_ROOT/harmonised/`. Set `FINSCOPE_HARMONISED_ROOT` in `.env` to use a different directory.
 
 3. **Run tests and inspect summaries**
    ```bash
@@ -60,4 +60,4 @@ https://raw.githubusercontent.com/SU-CHF/harmonise-finscope/<ref>/mappings/year_
 
 ## Data source and terms of use
 
-All harmonised outputs are derived from the **FinScope Consumer South Africa** surveys by **FinMark Trust**. Anyone using these series or the internal harmonised microdata must acknowledge **FinMark Trust** and **FinScope** as the source of the data.
+All harmonised outputs are derived from the **FinScope Consumer South Africa** surveys by **FinMark Trust**. Acknowledge **FinMark Trust** and **FinScope** as the source when reusing the data.

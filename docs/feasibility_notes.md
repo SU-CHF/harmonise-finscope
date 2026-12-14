@@ -7,7 +7,7 @@ description: "Household-finance topics in FinScope that are not harmonised into 
 
 # Scope & Unavailable Outcomes
 
-Not every household-finance topic in the FinScope Consumer South Africa surveys can be harmonised into a comparable cross-wave time series. This page documents key outcomes that are excluded from the harmonised dataset—either because the survey does not measure them or because the underlying questions appear only in non-comparable, wave-specific modules. Where raw modules exist, CHF members can load individual waves via [`template-project-FinScope`](https://github.com/SU-CHF/template-project-FinScope) and join them onto the internal respondent-level dataset on `(survey_year, wave_row_id)`.
+Some household-finance topics in the FinScope Consumer South Africa surveys lack comparable measures across waves. The topics below are excluded from the public time series because the surveys lack the required information or the questions differ across waves.
 
 ## Intrahousehold asset division
 

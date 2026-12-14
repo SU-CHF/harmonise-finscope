@@ -10,8 +10,7 @@ load_dotenv()
 def get_finscope_root() -> Path:
     """Return the root directory containing FinScope raw data and outputs.
 
-    Expects FINSCOPE_ROOT to point to the folder containing dta/, sav/,
-    excel/, questionnaires/, and harmonised/.
+    Expects FINSCOPE_ROOT to contain dta/ for Stata extracts or sav/ for SPSS extracts.
     """
     raw = os.getenv("FINSCOPE_ROOT")
     if not raw or not raw.strip():
@@ -23,11 +22,9 @@ def get_finscope_root() -> Path:
 
 
 def get_harmonised_dir() -> Path:
-    """Return the private directory for harmonised respondent microdata.
+    """Return the output directory for harmonised respondent microdata.
 
-    Uses FINSCOPE_HARMONISED_ROOT if set (useful when FINSCOPE_ROOT is a
-    read-only SharePoint sync and exports are staged before upload);
-    otherwise defaults to FINSCOPE_ROOT/harmonised.
+    Uses FINSCOPE_HARMONISED_ROOT if set. Defaults to FINSCOPE_ROOT/harmonised.
     """
     override = os.getenv("FINSCOPE_HARMONISED_ROOT")
     if override and override.strip():

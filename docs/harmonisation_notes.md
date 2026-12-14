@@ -7,14 +7,14 @@ description: "Notes on harmonisation across waves."
 
 # Harmonisation notes
 
-Living document capturing contextual checks, questionnaire quirks, and modelling decisions made while harmonising FinScope Consumer South Africa survey waves (`2006–2019` and `2021`). See also the [Data Dictionary](data_dictionary) for the full indicator inventory and structural-break table, and [Scope & Limits](feasibility_notes) for outcomes that are not harmonised across waves.
+These notes explain how FinScope Consumer South Africa survey responses from `2006–2019` and `2021` were harmonised and where comparisons across waves are limited. See the [Data Dictionary](data_dictionary) for the full indicator inventory and structural-break table, and [Scope & Limits](feasibility_notes) for outcomes excluded from the public series.
 
 ## General Notes
 
 - **Canonical crosswalk:** Variable names, response scales, and skip patterns shift across waves, so every indicator rule is declared year by year in `mappings/harmonised_questions.csv` and reused across both `harmonise-finscope` (Python) and `template-project-FinScope` (R).
-- **Weights:** Weighted outputs use the wave-specific benchmarked adult person weight (`person_weight_var` in `mappings/year_weights.csv`). The 2005 wave lacks benchmark weights and is excluded from the harmonised weighted series. Household weights (`household_weight_var`) are retained in the private OneDrive Parquet from `2014` onward.
+- **Weights:** Weighted estimates use the wave-specific benchmarked adult person weight (`person_weight_var` in `mappings/year_weights.csv`). The 2005 wave lacks benchmark weights and is excluded from the harmonised weighted series. The crosswalk also identifies household weights for waves from `2014` onward.
 - **Survey providers:** Provider changes introduce known instrument breaks—Research Surveys (`2006`), Ask Afrika (`2011`, weight renamed `WEIGHT`), and TNS (`2012`). Known breaks are tagged in `break_flag` in both the crosswalk and `docs/public_data/finscope_harmonised_long.csv`.
-- **2015 empty rows:** `FS_2015.dta` contains `6,713` raw rows of which the first `1,713` rows (rows `1–1713`) are completely empty across every variable (`0` non-NA cells). `scripts/harmonise.py` drops all completely empty rows before computing microdata and summary statistics—leaving exactly `5,000` valid respondents—while preserving the original 1-based `wave_row_id` (`1714–6713`) for lossless joins back to `FS_2015.dta`.
+- **2015 empty rows:** The pipeline excludes `1,713` completely empty rows from `FS_2015.dta`, leaving `5,000` respondents for the wave-level summaries.
 - **Missing-value policy:** All mapped indicators use `missing_policy=exclude`, excluding true item non-response from denominators. Explicit *"Don't know"* / *"Not applicable"* codes on direct questions and exhaustive partitions are also excluded via `missing_codes` in `mappings/harmonised_questions.csv`. On multi-product financial usage grids (`QP1`, `QB1`, `B1`, `Q25`, `F7`, `I1`, `H1`/`H3a`, `J1`), grid *"Don't know [what this product is]"* responses are treated as `0` (non-holding), matching FinScope reporting conventions so unfamiliarity with a financial product does not remove respondents from the denominator. Where a follow-up item is structurally skipped for screened-out respondents (`mashonisa_borrowing` in `2015` and `2021`), `screen_field` and `screen_zero_codes` code screened-out respondents as `0` while genuine non-response remains `NA`. Exact response counts (`n_valid`, `n_total`, `n_missing`) are published in `docs/public_data/finscope_harmonised_long.csv`.
 
 ## Measures
@@ -58,7 +58,7 @@ Living document capturing contextual checks, questionnaire quirks, and modelling
   - Plus `housing_tenure_owner` (*Adults living in an owned home*, codes `1|2`, strictly equal to `housing_owner_mortgage + housing_owner_outright`).
 - **"Don't know" handling:** DK codes (`6` in `2012–2014, 2016, 2018`; `21` in `2017`; `99` in `2019`; `999` in `2021`) are excluded via `missing_codes` so the five mutually exclusive substantive categories sum to `100.0%` in every mapped wave (`n_valid` is reported in `finscope_harmonised_long.csv`).
 - **Excluded waves:** `2006–2009` lack mortgage/outright/rent-free categories; `2010–2011` reword ownership as *"Bought..."* and split out RDP, government-subsidised, tribal-land, and inherited housing; and `2015` (`A2`) adds separate RDP (`7`, `10.5%`) and extended-RDP (`8`, `1.7%`) categories that pull ~12 percentage points out of outright ownership relative to adjacent waves. All of `2006–2011` and `2015` are therefore marked `not_available`.
-- **Weighting & labelling:** Public series use `person_weight` and are labelled as shares of **adults** living in each dwelling tenure type (see `household_weight` in the OneDrive Parquet for `2014–2021` household-level estimates).
+- The weighted series use `person_weight` to estimate the share of **adults** living in each dwelling tenure type.
 - **2019 → 2021 shift:** `M11` wording is identical between `2019` and `2021`, yet rent-free occupancy falls from `26.8%` to `14.9%` while outright ownership rises from `52.3%` to `61.1%` and `Other` rises from `0.5%` to `3.1%`; interpret the two-year pandemic gap with caution.
 
 ### Stokvel Membership (`stokvel_membership`)
@@ -91,7 +91,7 @@ Living document capturing contextual checks, questionnaire quirks, and modelling
 - Current formal bank or dealer vehicle loan/finance (`code 3 = Have now / Borrowing now`) across all 15 waves (`2006–2019` and `2021`).
 
 ### Household Motor Vehicle Ownership (`household_vehicle_ownership`)
-- Measures the **share of South African adults living in a household with a motor vehicle** (weighted by `person_weight`; `household_weight` is available in the OneDrive Parquet from `2014` onward).
+- The weighted series uses `person_weight` to estimate the **share of South African adults living in a household with a motor vehicle**.
 - `2006–2009`: LSM household items (*"One or more motor vehicles"*, `Q196AF`, `Q204_AD`, `Q221_AF`, `Q229_AG`).
 - `2010–2011` (`break_flag = wording_break` in `2010`): Reworded to *"There is a motor vehicle in our household"* (`Q229_AK`, `Q123_24`; four unlabelled `0`s in `2010` excluded via `missing_codes`).
 - `2012`, `2014`, `2016–2018` (`break_flag = wording_break` in `2012`): LSM item narrowed to *"Motor car"* (`Q301_Y`, `M5_25`). `2013` and `2015` omit the LSM source item (`not_available`).
